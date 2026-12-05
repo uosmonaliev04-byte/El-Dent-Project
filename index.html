@@ -1,0 +1,2072 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!--
+    Content-Security-Policy: разрешены только встроенные стили/скрипт этой страницы,
+    шрифты Google Fonts и локальные изображения.
+    'unsafe-inline' нужен, потому что весь CSS и JS лежат в одном файле.
+    Если вынесете JS в отдельный файл, уберите 'unsafe-inline' из script-src.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+
+  <title>ЭлДент — семейная стоматология в Бишкеке (демо)</title>
+  <meta name="description" content="Демо-сайт семейной стоматологии в Бишкеке: цены в сомах, врачи, запись через WhatsApp, карта 2ГИС.">
+  <!-- Демо-проект не должен попадать в поиск как настоящая клиника. Для сайта клиента эту строку удалите. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231F6E68'/%3E%3Cpath d='M13 9c-4 0-6 3-5.5 7 .4 3 2 4.5 2.6 7.5.7 3.600 1.200 8 3.400 8 2.500 0 2-7.500 6.500-7.500s4 7.500 6.500 7.500c2.200 0 2.700-4.400 3.400-8 .6-3 2.200-4.500 2.600-7.500.5-4-1.500-7-5.500-7-3 0-4.500 1.600-7 1.600S16 9 13 9z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+
+  <style>
+    /* ========== Токены ========== */
+    :root {
+      --bg: #FAF9F6;
+      --card: #FFFFFF;
+      --ink: #1E242B;
+      --muted: #5A6573;
+      --accent: #1F6E68;
+      --accent-dark: #175651;
+      --sand: #EFECE6;
+      --line: #E5E2DC;
+      --ph-warm: #EAE7E0;
+      --ph-cool: #E3ECEA;
+      --error: #9B3B2F;
+      --head: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --header-h: 68px;
+      --pad: 20px;
+    }
+
+    /* ========== База ========== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 8px); -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 var(--text);
+      overflow-wrap: break-word;
+    }
+    body.no-scroll { overflow: hidden; }
+    h1, h2, h3 { font-family: var(--head); line-height: 1.18; margin: 0; text-wrap: balance; }
+    h1 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.9rem); font-weight: 800; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.35rem); font-weight: 700; letter-spacing: -0.015em; }
+    h3 { font-size: 1.15rem; font-weight: 700; }
+    p { margin: 0; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-dark); }
+    img, svg, iframe { max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .wrap { width: 100%; max-width: 1220px; margin: 0 auto; padding-inline: var(--pad); }
+    .muted { color: var(--muted); }
+    .small { font-size: .875rem; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--card); padding: 10px 14px; border-radius: 8px; }
+    .skip:focus { left: 8px; }
+    .section { padding-block: clamp(56px, 8vw, 112px); }
+    .section + .section { border-top: 1px solid var(--line); }
+
+    /* ========== Кнопки ========== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 10px 22px;
+      border: 1px solid transparent; border-radius: 8px;
+      font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; cursor: pointer;
+      transition: background-color .15s, border-color .15s, color .15s;
+    }
+    .btn--primary { background: var(--accent); color: #fff; }
+    .btn--primary:hover { background: var(--accent-dark); color: #fff; }
+    .btn--ghost { background: transparent; border-color: #C9C4BA; color: var(--ink); }
+    .btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn--small { min-height: 44px; padding: 8px 16px; font-size: .9rem; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+
+    /* ========== Шапка ========== */
+    .header { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .header__in { display: flex; align-items: center; gap: 8px; min-height: var(--header-h); }
+    .logo { display: inline-flex; align-items: center; gap: 9px; margin-right: auto; white-space: nowrap; color: var(--ink); text-decoration: none; min-height: 44px; }
+    .logo:hover { color: var(--ink); }
+    .logo svg { width: 34px; height: 34px; flex: none; color: var(--accent); }
+    .logo b { display: block; font: 800 1.2rem/1.1 var(--head); letter-spacing: -0.01em; }
+    .logo span span { display: none; font-size: .72rem; line-height: 1.2; color: var(--muted); }
+    .nav { display: none; }
+    .lang { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 8px; background: var(--card); overflow: hidden; }
+    .lang button { min-width: 42px; min-height: 42px; padding: 0 8px; border: 0; background: transparent; color: var(--muted); font-size: .82rem; font-weight: 600; cursor: pointer; }
+    .lang button + button { border-left: 1px solid var(--line); }
+    .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    .lang button:focus-visible { outline-offset: -4px; outline-color: var(--ink); }
+    .icon-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .header__phone, .header__cta { display: none; }
+
+    /* ========== Мобильное меню ========== */
+    .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(30, 36, 43, .42); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 60;
+      width: min(340px, 88vw); padding: 14px 20px 28px;
+      display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
+      background: var(--card); transform: translateX(100%); visibility: hidden;
+      transition: transform .25s ease, visibility .25s;
+    }
+    .drawer.is-open { transform: none; visibility: visible; }
+    .overlay.is-open { opacity: 1; visibility: visible; }
+    .drawer__top { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .drawer nav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); font: 700 1.15rem/1.3 var(--head); text-decoration: none; }
+    .drawer__phone { margin-top: 18px; font: 700 1.25rem/2 var(--head); color: var(--ink); text-decoration: none; }
+
+    /* ========== Первый экран ========== */
+    .hero { padding-block: clamp(32px, 6vw, 80px) 0; }
+    .hero__grid { display: grid; gap: 32px; }
+    .hero__grid > * { min-width: 0; }
+    .hero__lead { margin-top: 20px; max-width: 34em; font-size: 1.08rem; color: var(--muted); }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+    /* График работы: неделя как на табличке у двери клиники */
+    .week { margin-top: clamp(36px, 5vw, 64px); padding-block: 24px; border-block: 1px solid var(--line); display: grid; gap: 16px; }
+    .week__info strong { display: block; font: 700 1.3rem/1.3 var(--head); }
+    .week__status { margin-top: 4px; color: var(--accent); font-weight: 500; }
+    .week__status.is-closed { color: var(--muted); }
+    .week__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .week__days li { padding: 10px 0; text-align: center; border-left: 1px solid var(--line); font-size: .8rem; line-height: 1.4; color: var(--muted); }
+    .week__days li:first-child { border-left: 0; }
+    .week__days b { display: block; font: 700 1rem/1.5 var(--head); color: var(--ink); }
+    .week__days li.is-off b { color: var(--muted); font-weight: 600; }
+    .week__days li.is-today { background: var(--accent); color: #fff; border-radius: 8px; border-left-color: transparent; }
+    .week__days li.is-today b { color: #fff; }
+    .week__days li.is-today + li { border-left-color: transparent; }
+
+    /* ========== Заглушки фото ========== */
+    .ph {
+      margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      width: 100%; padding: 20px; text-align: center;
+      background: var(--ph-warm); border: 1px dashed #B9B3A6; border-radius: 12px; color: #4F5864;
+    }
+    .ph--cool { background: var(--ph-cool); border-color: #9FB8B4; }
+    .ph--4x3 { aspect-ratio: 4 / 3; }
+    .ph--3x4 { aspect-ratio: 3 / 4; }
+    .ph svg { width: min(46%, 170px); height: auto; color: var(--accent); }
+    .ph figcaption { max-width: 22em; font-size: .85rem; line-height: 1.45; }
+    /* Класс для настоящих фото, когда замените заглушки на <img> */
+    .photo { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 12px; }
+    .photo--4x3 { aspect-ratio: 4 / 3; }
+    .photo--3x4 { aspect-ratio: 3 / 4; }
+
+    /* ========== Услуги и прайс ========== */
+    .services__grid { display: grid; gap: 28px; }
+    .services__grid > * { min-width: 0; }
+    .section__lead { margin-top: 14px; max-width: 36em; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .tab { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: .92rem; font-weight: 500; text-align: left; cursor: pointer; }
+    .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .panel { background: var(--card); border-radius: 16px; padding: 4px 18px 8px; }
+    .panel[hidden] { display: none; }
+    .panel__note { padding-block: 18px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .prices { margin: 0; padding: 0; list-style: none; }
+    .price-row { display: grid; gap: 10px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+    .price-row:last-child { border-bottom: 0; }
+    .price-row h3 { font-size: 1.05rem; }
+    .price-row p { margin-top: 4px; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+    .price-row__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+    .price { font: 700 1.1rem/1.3 var(--head); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .demo-note { margin-top: 14px; }
+
+    /* ========== Врачи ========== */
+    .doctors { display: grid; gap: 28px; margin-top: 36px; }
+    .doctor { display: grid; align-content: start; gap: 18px; min-width: 0; padding: 14px 14px 22px; background: var(--card); border-radius: 16px; }
+    .doctor__exp { display: flex; align-items: baseline; gap: 10px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .doctor__exp b { font: 800 2.6rem/1 var(--head); color: var(--accent); }
+    .doctor__role { margin-top: 4px; font-weight: 600; font-size: .95rem; }
+    .doctor__spec { margin-top: 2px; font-size: .9rem; color: var(--muted); }
+    .doctor__how { margin-top: 14px; font-size: .95rem; }
+
+    /* ========== О клинике и этапы приёма ========== */
+    .about__grid { display: grid; gap: 40px; }
+    .about__grid > * { min-width: 0; }
+    .about__text { margin-top: 16px; margin-bottom: 28px; color: var(--muted); }
+    .steps { margin: 18px 0 0; padding: 0; list-style: none; }
+    .step { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding-block: 26px; border-top: 1px solid var(--line); }
+    .step:last-child { border-bottom: 1px solid var(--line); }
+    .step__num { font: 800 3.6rem/.9 var(--head); color: var(--accent); }
+    .step p { margin-top: 8px; color: var(--muted); }
+
+    /* ========== Запись ========== */
+    .booking { background: var(--sand); }
+    .booking__grid { display: grid; gap: 32px; }
+    .booking__grid > * { min-width: 0; }
+    .form { background: var(--card); border-radius: 16px; padding: 22px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .field { position: relative; display: grid; align-content: start; gap: 6px; min-width: 0; }
+    .field label, .label { font-weight: 600; font-size: .92rem; }
+    .field input, .field textarea, .control {
+      width: 100%; min-width: 0; min-height: 52px; padding: 12px 14px;
+      border: 1px solid #C9C4BA; border-radius: 10px; background: var(--card); font-size: 16px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field textarea { min-height: 134px; resize: vertical; }
+    .field input:hover, .field textarea:hover, .control:hover { border-color: var(--accent); }
+    .field input:focus-visible, .field textarea:focus-visible, .control:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31, 110, 104, .28); }
+    .field [aria-invalid="true"] { border-color: var(--error); }
+    .field ::placeholder { color: #6B7480; }
+    .control { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; line-height: 1.35; cursor: pointer; }
+    .control__value { min-width: 0; }
+    .control__value.is-empty { color: #6B7480; }
+    .control__chev, .control__icon { flex: none; width: 20px; height: 20px; color: var(--accent); }
+    .control__chev { transition: transform .2s; }
+    .control[aria-expanded="true"] { border-color: var(--accent); }
+    .control[aria-expanded="true"] .control__chev { transform: rotate(180deg); }
+    .control.is-picked { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ph-cool); }
+
+    /* Всплывающая панель: на компьютере под полем, на телефоне — шторка снизу */
+    .pop {
+      position: absolute; left: 0; right: 0; top: var(--pop-top, 100%); z-index: 30;
+      display: flex; flex-direction: column; max-height: var(--pop-max, 360px);
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(30, 36, 43, .14);
+      opacity: 0; visibility: hidden; transform: translateY(-4px);
+      transition: opacity .16s, transform .16s, visibility .16s;
+    }
+    .pop.is-up { top: auto; bottom: var(--pop-bottom, 100%); transform: translateY(4px); }
+    .pop.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .16s, transform .16s, visibility 0s; }
+    .pop__head { display: none; }
+    .listbox { overflow-y: auto; overscroll-behavior: contain; padding: 6px; scrollbar-width: thin; scrollbar-color: #C9C4BA transparent; }
+    .group + .group { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 6px; }
+    .group__title { padding: 10px 10px 8px; margin-bottom: 2px; border-radius: 8px; background: var(--sand); font: 700 .9rem/1.35 var(--head); color: var(--accent-dark); }
+    .option { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 9px 12px 9px 18px; border-radius: 8px; line-height: 1.35; cursor: pointer; }
+    .option.is-active { background: var(--ph-cool); }
+    .option[aria-selected="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+    .option[aria-selected="true"]::after { content: ""; flex: none; width: 6px; height: 11px; margin: -3px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .option[aria-selected="true"].is-active { box-shadow: inset 0 0 0 2px var(--ink); }
+    .pop--time .listbox { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 6px; padding: 10px; }
+    .pop--time .option { justify-content: center; padding: 8px 4px; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    .pop--time .option[aria-selected="true"] { border-color: var(--accent); }
+    .pop--time .option[aria-selected="true"]::after { display: none; }
+
+    /* Календарь */
+    .pop--cal { right: auto; width: 100%; min-width: min(320px, calc(100vw - 72px)); max-height: none; }
+    .cal { padding: 10px; overflow-y: auto; }
+    .cal__nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-family: var(--head); }
+    .cal__nav .icon-btn svg { width: 20px; height: 20px; }
+    .cal__nav .icon-btn:disabled { opacity: .35; cursor: default; }
+    .cal__week, .cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
+    .cal__week span { padding: 4px 0; font-size: .78rem; color: var(--muted); }
+    .day { min-height: 40px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: transparent; font-variant-numeric: tabular-nums; cursor: pointer; }
+    .day:hover { background: var(--ph-cool); }
+    .day.is-today { border-color: var(--accent); }
+    .day[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+    .day[aria-disabled="true"] { color: #A7ADB5; background: transparent; cursor: default; }
+    .cal p { margin-top: 8px; }
+
+    .backdrop { position: fixed; inset: 0; z-index: 65; background: rgba(30, 36, 43, .42); display: none; }
+    @media (max-width: 599px) {
+      .backdrop.is-open { display: block; }
+      .pop, .pop.is-up, .pop--cal {
+        position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 70;
+        width: auto; min-width: 0; max-height: 80vh; max-height: 80dvh;
+        border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom);
+        transform: translateY(24px);
+      }
+      .pop.is-open { transform: none; }
+      .pop__head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); font-family: var(--head); }
+    }
+
+    .hint { display: flex; justify-content: space-between; gap: 12px; font-size: .8rem; color: var(--muted); }
+    .error { font-size: .85rem; line-height: 1.4; color: var(--error); }
+    .error:empty { display: none; }
+    .notice { padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--sand); font-size: .9rem; line-height: 1.5; }
+    .btn--submit { min-height: 56px; font-size: 1.05rem; }
+    /* Поле-ловушка для ботов: убрано за экран, но не через display:none */
+    .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .form__status { font-weight: 500; font-size: .92rem; }
+    .form__status:empty { display: none; }
+    .form__status.is-error { color: var(--error); }
+    .form__status.is-ok { color: var(--accent); }
+    .fallback { margin-top: 16px; }
+    .fallback a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+    .booking__privacy { margin-top: 18px; }
+
+    /* ========== Контакты и карта ========== */
+    .contacts__grid { display: grid; gap: 32px; }
+    .contacts__grid > * { min-width: 0; }
+    .info { margin: 24px 0; }
+    .info div { display: grid; gap: 2px; padding-block: 14px; border-top: 1px solid var(--line); }
+    .info div:last-child { border-bottom: 1px solid var(--line); }
+    .info dt { font-size: .85rem; color: var(--muted); }
+    .info dd { margin: 0; font: 700 1.1rem/1.45 var(--head); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* ========== Подвал ========== */
+    .footer { background: var(--card); border-top: 1px solid var(--line); }
+    .footer__grid { display: grid; gap: 28px; padding-block: 48px 36px; }
+    .footer__grid > * { min-width: 0; }
+    .footer nav { display: flex; flex-wrap: wrap; align-content: start; gap: 0 22px; }
+    .footer nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
+    .footer nav a:hover { color: var(--accent); }
+    .dev { border-top: 1px solid var(--line); background: var(--sand); padding-block: 24px calc(24px + env(safe-area-inset-bottom)); }
+    .dev__in { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .dev p { max-width: 40em; font-size: .95rem; }
+    .dev__links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .dev .btn { background: var(--card); }
+    .dev .btn svg { width: 18px; height: 18px; flex: none; }
+
+    /* ========== Согласие и политика конфиденциальности ========== */
+    .consent { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; }
+    .consent input { width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent); cursor: pointer; }
+    .consent input[aria-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
+    .consent p { margin: 0; font-size: .92rem; line-height: 1.55; }
+    .consent label { font-weight: 400; font-size: inherit; cursor: pointer; }
+    .consent a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+    .hint #commentCount { flex: none; white-space: nowrap; }
+    .policy { width: min(680px, calc(100% - 24px)); max-width: none; max-height: 88vh; max-height: 88dvh; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); }
+    .policy[open] { display: flex; flex-direction: column; }
+    .policy::backdrop { background: rgba(30, 36, 43, .55); }
+    .policy__head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 20px; border-bottom: 1px solid var(--line); }
+    .policy__head h2 { min-width: 0; font-size: 1.2rem; }
+    .policy__head .icon-btn { flex: none; }
+    .policy__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 24px; font-size: .95rem; line-height: 1.6; }
+    .policy__body h3 { margin: 22px 0 8px; font-size: 1.02rem; }
+    .policy__body p { margin: 0 0 10px; }
+    .policy__body ul { margin: 0 0 10px; padding-left: 20px; }
+    .policy__body li { margin-bottom: 4px; }
+    .policy__foot { display: flex; flex: none; justify-content: flex-end; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+
+    /* ========== Адаптивность ========== */
+    @media (min-width: 440px) {
+      .logo span span { display: block; }
+    }
+    @media (min-width: 600px) {
+      :root { --pad: 28px; }
+      .form { padding: 30px; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+      .field--wide { grid-column: 1 / -1; }
+      .panel { padding-inline: 28px; }
+      .doctor { grid-template-columns: 210px minmax(0, 1fr); align-items: start; gap: 24px; }
+    }
+    @media (min-width: 700px) {
+      .price-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+      .price-row__buy { flex-direction: column; align-items: flex-end; gap: 8px; }
+    }
+    @media (min-width: 900px) {
+      .week { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 48px; }
+      .doctors { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+      .doctor { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .doctor:nth-child(2) { margin-top: 48px; }
+      .footer__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 56px; }
+      .dev__in { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; }
+      .dev__links { flex: none; }
+    }
+    @media (min-width: 960px) {
+      .hero__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 56px; }
+      .services__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: start; }
+      .services__side { position: sticky; top: calc(var(--header-h) + 24px); }
+      .tabs { flex-direction: column; gap: 0; }
+      .tab { min-height: 52px; border: 0; border-left: 3px solid var(--line); border-radius: 0; background: transparent; padding-left: 16px; font-size: 1rem; }
+      .tab[aria-selected="true"] { background: var(--sand); border-color: var(--accent); color: var(--ink); font-weight: 600; }
+      .about__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 72px; align-items: start; }
+      .booking__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+      .contacts__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+    }
+    /* Полная шапка — только когда помещается и длинное кыргызское меню */
+    @media (min-width: 600px) {
+      .header__cta { display: inline-flex; }
+    }
+    @media (min-width: 1200px) {
+      .header__in { gap: 18px; }
+      .nav { display: flex; gap: 20px; margin-right: auto; }
+      .nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: .92rem; text-decoration: none; white-space: nowrap; }
+      .nav a:hover { color: var(--accent); }
+      .header__phone { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 700 .98rem/1 var(--head); text-decoration: none; white-space: nowrap; }
+      .burger { display: none; }
+      .footer__grid { grid-template-columns: minmax(0, 1fr) auto; }
+      .logo { margin-right: 8px; }
+    }
+    /* на 1200–1279 px подпись под логотипом не помещается рядом с кыргызским меню */
+    @media (min-width: 1200px) and (max-width: 1279px) {
+      .logo span span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Перейти к содержимому</a>
+
+  <!-- Иконки, которые используются несколько раз -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-logo" viewBox="0 0 40 40">
+      <path d="M12 5C6.500 5 4 9 4.600 14.500c.5 4 2.700 6 3.600 10.200C9.100 29.500 9.800 35 12.800 35c3.600 0 2.800-10 7.200-10s3.600 10 7.200 10c3 0 3.700-5.500 4.600-10.300.9-4.200 3.100-6.200 3.600-10.200C36 9 33.500 5 28 5c-4 0-5.300 2.200-8 2.200S16 5 12 5Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M13 13.500c2 2.600 4.300 3.800 7 3.800s5-1.200 7-3.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-person" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="40" r="21"/>
+        <path d="M18 108c2-24 19-36 42-36s40 12 42 36"/>
+        <path d="M48 74l12 17 12-17M60 91v17"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- ================= ШАПКА ================= -->
+  <header class="header">
+    <div class="wrap header__in">
+      <a class="logo" href="#top">
+        <svg aria-hidden="true"><use href="#i-logo"/></svg>
+        <span><b>ЭлДент</b><span data-i18n="brandSub">семейная стоматология</span></span>
+      </a>
+      <nav class="nav" data-i18n-attr="aria-label:navLabel" aria-label="Основное меню">
+        <a href="#services" data-i18n="navServices">Услуги и цены</a>
+        <a href="#doctors" data-i18n="navDoctors">Врачи</a>
+        <a href="#about" data-i18n="navAbout">О клинике</a>
+        <a href="#contacts" data-i18n="navContacts">Контакты</a>
+      </nav>
+      <div class="lang" role="group" data-i18n-attr="aria-label:langLabel" aria-label="Язык сайта">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="ky" aria-pressed="false">KG</button>
+      </div>
+      <span class="header__phone" data-phone-text></span>
+      <a class="btn btn--primary btn--small header__cta" href="#booking" data-i18n="book">Записаться</a>
+      <button class="icon-btn burger" type="button" id="menuOpen" aria-expanded="false" aria-controls="drawer" data-i18n-attr="aria-label:menuOpen" aria-label="Открыть меню">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" data-i18n-attr="aria-label:navLabel" aria-label="Основное меню">
+    <div class="drawer__top">
+      <button class="icon-btn" type="button" id="menuClose" data-i18n-attr="aria-label:menuClose" aria-label="Закрыть меню">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <nav>
+      <a href="#services" data-i18n="navServices">Услуги и цены</a>
+      <a href="#doctors" data-i18n="navDoctors">Врачи</a>
+      <a href="#about" data-i18n="navAbout">О клинике</a>
+      <a href="#contacts" data-i18n="navContacts">Контакты</a>
+    </nav>
+    <span class="drawer__phone" data-phone-text></span>
+    <a class="btn btn--primary" href="#booking" data-i18n="book">Записаться</a>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <span id="top"></span>
+
+    <!-- ================= ПЕРВЫЙ ЭКРАН ================= -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero__grid">
+          <div>
+            <h1 data-i18n="heroTitle">Бережная стоматология для всей семьи в&nbsp;Бишкеке&nbsp;— без боли и&nbsp;навязанных услуг</h1>
+            <p class="hero__lead" data-i18n="heroLead">Называем цену до начала лечения и записываем на конкретное время, чтобы вы не ждали в очереди.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#booking" data-i18n="heroCta">Записаться на приём</a>
+              <a class="btn btn--ghost" href="#services" data-i18n="heroPrices">Посмотреть цены</a>
+            </div>
+          </div>
+
+          <!--
+            ЗАМЕНА НА ФОТО: удалите весь блок <figure class="ph …">…</figure> и вставьте
+            <img class="photo photo--4x3" src="images/cabinet.jpg" width="1200" height="900"
+                 data-i18n-attr="alt:altCabinet" alt="Стоматологический кабинет">
+          -->
+          <figure class="ph ph--4x3">
+            <svg viewBox="0 0 180 120" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M36 66h66c8 0 14-3 19-10l17-25c3-5 13-1 10 6l-18 36c-4 7-10 10-18 10H48c-7 0-12-6-12-17Z"/>
+                <path d="M76 83v22M54 108h46M36 70l-18 12v18"/>
+                <path d="M40 14h24l8 14H32ZM52 14V6h38v50"/>
+                <path d="M44 36l-4 9M52 37v10M60 36l4 9"/>
+                <path d="M6 112h168"/>
+              </g>
+            </svg>
+            <figcaption data-i18n="phCabinet">Фото стоматологического кабинета • 1200×900</figcaption>
+          </figure>
+        </div>
+
+        <div class="week">
+          <div class="week__info">
+            <strong data-i18n="hoursLine">Пн–Сб: 09:00–20:00</strong>
+            <p class="week__status" id="openStatus"></p>
+          </div>
+          <ul class="week__days" id="weekDays" data-i18n-attr="aria-label:hoursTitle" aria-label="График работы"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= УСЛУГИ И ЦЕНЫ ================= -->
+    <section class="section" id="services">
+      <div class="wrap services__grid">
+        <div class="services__side">
+          <h2 data-i18n="navServices">Услуги и цены</h2>
+          <p class="section__lead" data-i18n="servicesLead">Цены указаны в сомах «от»: точная сумма зависит от состояния зуба. Вы узнаете её на осмотре, до начала работы.</p>
+          <div class="tabs" id="tabs" role="tablist" data-i18n-attr="aria-label:tabsLabel" aria-label="Категории услуг"></div>
+        </div>
+        <div>
+          <div id="panels"></div>
+          <noscript><p>Чтобы увидеть прайс-лист и записаться через форму, включите JavaScript.</p></noscript>
+          <p class="demo-note small muted" data-i18n="demoPrices">Цены демонстрационные.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ВРАЧИ ================= -->
+    <section class="section" id="doctors">
+      <div class="wrap">
+        <h2 data-i18n="doctorsTitle">Врачи клиники</h2>
+        <p class="section__lead" data-i18n="doctorsLead">Три специалиста, которые закрывают большинство задач семьи.</p>
+
+        <div class="doctors">
+          <article class="doctor">
+            <!-- ЗАМЕНА НА ФОТО: <img class="photo photo--3x4" src="images/doctor-1.jpg" width="600" height="800" alt="…"> -->
+            <figure class="ph ph--3x4">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-person"/></svg>
+              <figcaption data-i18n="phDoc1">Фото врача-терапевта • 600×800</figcaption>
+            </figure>
+            <div>
+              <p class="doctor__exp"><b>12</b> <span data-i18n="expLabel">лет стажа</span></p>
+              <h3 data-i18n="doc1Name">Айгерим Сапарова</h3>
+              <p class="doctor__role" data-i18n="doc1Role">Врач-терапевт</p>
+              <p class="doctor__spec" data-i18n="doc1Spec">Кариес, пульпит, эстетические реставрации</p>
+              <p class="doctor__how" data-i18n="doc1How">Сначала показывает проблему на снимке и объясняет варианты, потом начинает лечение.</p>
+            </div>
+          </article>
+
+          <article class="doctor">
+            <!-- ЗАМЕНА НА ФОТО: <img class="photo photo--3x4" src="images/doctor-2.jpg" width="600" height="800" alt="…"> -->
+            <figure class="ph ph--3x4 ph--cool">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-person"/></svg>
+              <figcaption data-i18n="phDoc2">Фото детского стоматолога • 600×800</figcaption>
+            </figure>
+            <div>
+              <p class="doctor__exp"><b>9</b> <span data-i18n="expLabel">лет стажа</span></p>
+              <h3 data-i18n="doc2Name">Динара Асанова</h3>
+              <p class="doctor__role" data-i18n="doc2Role">Детский стоматолог</p>
+              <p class="doctor__spec" data-i18n="doc2Spec">Молочные зубы, герметизация, профилактика</p>
+              <p class="doctor__how" data-i18n="doc2How">Не торопит ребёнка: знакомит с инструментами в игре и делает паузы, когда нужно.</p>
+            </div>
+          </article>
+
+          <article class="doctor">
+            <!-- ЗАМЕНА НА ФОТО: <img class="photo photo--3x4" src="images/doctor-3.jpg" width="600" height="800" alt="…"> -->
+            <figure class="ph ph--3x4">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-person"/></svg>
+              <figcaption data-i18n="phDoc3">Фото стоматолога-хирурга • 600×800</figcaption>
+            </figure>
+            <div>
+              <p class="doctor__exp"><b>14</b> <span data-i18n="expLabel">лет стажа</span></p>
+              <h3 data-i18n="doc3Name">Тимур Бекенов</h3>
+              <p class="doctor__role" data-i18n="doc3Role">Стоматолог-хирург</p>
+              <p class="doctor__spec" data-i18n="doc3Spec">Удаление зубов, в том числе зубов мудрости</p>
+              <p class="doctor__how" data-i18n="doc3How">Заранее объясняет, как пройдёт удаление и что делать дома, и остаётся на связи после.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= О КЛИНИКЕ / КАК ПРОХОДИТ ПРИЁМ ================= -->
+    <section class="section" id="about">
+      <div class="wrap about__grid">
+        <div>
+          <h2 data-i18n="navAbout">О клинике</h2>
+          <p class="about__text" data-i18n="aboutText">«ЭлДент» — небольшая семейная клиника: сюда приходят и родители, и дети. Мы простыми словами объясняем, что происходит с зубом, и не добавляем в план то, без чего можно обойтись.</p>
+          <!-- ЗАМЕНА НА ФОТО: <img class="photo photo--4x3" src="images/interior.jpg" width="1200" height="900" alt="…"> -->
+          <figure class="ph ph--4x3 ph--cool">
+            <svg viewBox="0 0 180 120" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 10h58v48H18ZM47 10v48M18 34h58"/>
+                <path d="M92 74h62v18H92ZM98 74V58c0-4 3-7 7-7h36c4 0 7 3 7 7v16M98 92v12M148 92v12"/>
+                <path d="M30 104V88h20v16M40 88V76M40 80c-8 0-11-5-11-10 7 0 11 4 11 10ZM40 76c7 0 10-5 10-10-7 0-10 4-10 10Z"/>
+                <path d="M124 10v18M112 38c0-6 5-10 12-10s12 4 12 10ZM6 104h168"/>
+              </g>
+            </svg>
+            <figcaption data-i18n="phInterior">Фото интерьера клиники • 1200×900</figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <h2 data-i18n="stepsTitle">Как проходит приём</h2>
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">1</span>
+              <div>
+                <h3 data-i18n="step1Title">Осмотр и консультация</h3>
+                <p data-i18n="step1Text">Врач выслушает жалобы, осмотрит зубы и при необходимости сделает снимок.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">2</span>
+              <div>
+                <h3 data-i18n="step2Title">Точный план и фиксация цены</h3>
+                <p data-i18n="step2Text">До начала работы вы получаете план и стоимость в сомах. Если по ходу лечения что-то меняется, сначала обсуждаем это с вами.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">3</span>
+              <div>
+                <h3 data-i18n="step3Title">Бережное лечение без боли</h3>
+                <p data-i18n="step3Text">Работаем с анестезией, делаем паузу по вашему сигналу и даём рекомендации на дом.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ЗАПИСЬ ЧЕРЕЗ WHATSAPP ================= -->
+    <section class="section booking" id="booking">
+      <div class="wrap booking__grid">
+        <div>
+          <h2 data-i18n="bookingTitle">Запись через WhatsApp</h2>
+          <p class="section__lead" data-i18n="bookingLead">Заполните форму, и откроется WhatsApp с готовым сообщением. Нажмите в чате «Отправить», и администратор подтвердит время.</p>
+          <p class="booking__privacy small muted" data-i18n="privacy">Сайт не хранит ваши данные: он только подставляет их в сообщение WhatsApp.</p>
+          <p class="booking__privacy small muted" id="demoRecipient"></p>
+        </div>
+
+        <div>
+          <form class="form" id="bookingForm" novalidate autocomplete="on">
+            <!-- Honeypot: человек это поле не видит, бот обычно заполняет -->
+            <div class="hp" aria-hidden="true">
+              <label for="website_url">Website</label>
+              <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="fName" data-i18n="fName">Имя и фамилия пациента</label>
+              <input id="fName" name="patient_name" type="text" maxlength="60" autocomplete="name" required aria-describedby="e-name" data-i18n-attr="placeholder:fNamePh" placeholder="Например, Алибек Осмонов">
+              <p class="error" id="e-name"></p>
+            </div>
+
+            <div class="field">
+              <label for="fPhone" data-i18n="fPhone">Номер телефона</label>
+              <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-phone" placeholder="+996 XXX XXX XXX">
+              <p class="error" id="e-phone"></p>
+            </div>
+
+            <div class="field field--wide" id="dd-service">
+              <span class="label" id="l-service" data-i18n="fService">Стоматологическая услуга</span>
+              <button type="button" class="control" id="f-service" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="list-service" aria-labelledby="l-service v-service" aria-describedby="e-service" aria-required="true">
+                <span class="control__value is-empty" id="v-service">Выберите услугу</span><svg class="control__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="pop" id="pop-service">
+                <div class="pop__head"><strong data-i18n="fService">Стоматологическая услуга</strong><button type="button" class="icon-btn" data-close tabindex="-1" data-i18n-attr="aria-label:close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+                <div class="listbox" id="list-service" role="listbox" aria-labelledby="l-service"></div>
+              </div>
+              <p class="error" id="e-service"></p>
+            </div>
+
+            <div class="field" id="dd-date">
+              <span class="label" id="l-date" data-i18n="fDate">Желаемая дата</span>
+              <button type="button" class="control" id="f-date" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop-date" aria-labelledby="l-date v-date" aria-describedby="e-date">
+                <span class="control__value is-empty" id="v-date">Выберите день</span><svg class="control__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5h13v11.5h-13zM3.5 8.5h13M7 3v3.500M13 3v3.500" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="pop pop--cal" id="pop-date" role="dialog" aria-labelledby="l-date">
+                <div class="pop__head"><strong data-i18n="fDate">Желаемая дата</strong><button type="button" class="icon-btn" data-close tabindex="-1" data-i18n-attr="aria-label:close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+                <div class="cal">
+                  <div class="cal__nav">
+                    <button type="button" class="icon-btn" id="calPrev" data-i18n-attr="aria-label:prevMonth" aria-label="Предыдущий месяц"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.500 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <strong id="calTitle" aria-live="polite"></strong>
+                    <button type="button" class="icon-btn" id="calNext" data-i18n-attr="aria-label:nextMonth" aria-label="Следующий месяц"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  </div>
+                  <div class="cal__week" id="calWeek" aria-hidden="true"></div>
+                  <div class="cal__grid" id="calGrid"></div>
+                  <p class="small muted" data-i18n="calNote">Воскресенье — выходной.</p>
+                </div>
+              </div>
+              <p class="error" id="e-date"></p>
+            </div>
+
+            <div class="field" id="dd-time">
+              <span class="label" id="l-time" data-i18n="fTime">Желаемое время</span>
+              <button type="button" class="control" id="f-time" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="list-time" aria-labelledby="l-time v-time" aria-describedby="e-time" aria-required="true">
+                <span class="control__value is-empty" id="v-time">Выберите время</span><svg class="control__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="pop pop--time" id="pop-time">
+                <div class="pop__head"><strong data-i18n="fTime">Желаемое время</strong><button type="button" class="icon-btn" data-close tabindex="-1" data-i18n-attr="aria-label:close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+                <div class="listbox" id="list-time" role="listbox" aria-labelledby="l-time"></div>
+              </div>
+              <p class="error" id="e-time"></p>
+            </div>
+
+            <div class="field field--wide">
+              <label for="fComment"><span data-i18n="fComment">Что вас беспокоит?</span> <span class="muted" data-i18n="optional">(необязательно)</span></label>
+              <textarea id="fComment" name="comment" maxlength="300" rows="3" aria-describedby="hComment" data-i18n-attr="placeholder:fCommentPh" placeholder="Например: болит зуб при жевании"></textarea>
+              <p class="hint" id="hComment"><span data-i18n="commentHint">Не указывайте диагнозы и лишние сведения о здоровье.</span><span id="commentCount">0 / 300</span></p>
+            </div>
+
+            <p class="notice field--wide" data-i18n="notice">Это предварительная заявка. Дата и время — ваше пожелание: запись действует после подтверждения администратором.</p>
+            <div class="field field--wide">
+              <div class="consent">
+                <input type="checkbox" id="fConsent" name="consent" aria-required="true" aria-labelledby="consentPre consentLink consentPost" aria-describedby="e-consent">
+                <p><label for="fConsent" id="consentPre" data-i18n="consentPre">Я согласен(на) на обработку персональных данных в соответствии с </label><a href="#policy" id="consentLink" data-policy aria-haspopup="dialog" data-i18n="consentLink">Политикой конфиденциальности</a><label for="fConsent" id="consentPost" data-i18n="consentPost"></label></p>
+              </div>
+              <p class="error" id="e-consent"></p>
+            </div>
+            <button class="btn btn--primary btn--submit field--wide" type="submit" id="submitBtn" data-i18n="submit">Записаться через WhatsApp</button>
+            <p class="form__status field--wide" id="formStatus" role="status"></p>
+          </form>
+
+          <p class="fallback small">
+            <span data-i18n="fallbackText">WhatsApp не открылся?</span>
+            <a id="waDirect" href="#booking" target="_blank" rel="noopener noreferrer" data-i18n="fallbackLink">Напишите нам по прямой ссылке</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= КОНТАКТЫ И КАРТА ================= -->
+    <section class="section" id="contacts">
+      <div class="wrap contacts__grid">
+        <div>
+          <h2 data-i18n="contactsTitle">Контакты и как добраться</h2>
+          <dl class="info">
+            <div>
+              <dt data-i18n="addressLabel">Адрес</dt>
+              <dd data-address>г. Бишкек, ул. Киевская, 95</dd>
+            </div>
+            <div>
+              <dt data-i18n="hoursTitle">График работы</dt>
+              <dd data-i18n="hoursFull">Пн–Сб: 09:00–20:00, вс — выходной</dd>
+            </div>
+            <div>
+              <dt data-i18n="fPhone">Телефон</dt>
+              <dd data-phone-text></dd>
+            </div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn--primary" data-gis-route href="https://2gis.kg/bishkek" target="_blank" rel="noopener noreferrer" data-i18n="route">Открыть маршрут в 2ГИС</a>
+            <a class="btn btn--ghost" data-gis-open href="https://2gis.kg/bishkek" target="_blank" rel="noopener noreferrer" data-i18n="openGis">Открыть в приложении 2ГИС</a>
+          </div>
+        </div>
+
+        <!--
+          ЗАМЕНА НА СКРИНШОТ КАРТЫ: сделайте снимок 2ГИС с меткой (логотип 2ГИС не обрезайте),
+          сохраните как images/map-2gis.jpg и замените весь блок <figure>…</figure> на:
+          <img class="photo photo--4x3" src="images/map-2gis.jpg" width="1200" height="900"
+               data-i18n-attr="alt:altMap" alt="Клиника на карте 2ГИС">
+        -->
+        <figure class="ph ph--4x3 ph--cool">
+          <svg viewBox="0 0 180 120" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 22l52-12 60 14 52-12v86l-52 12-60-14-52 12ZM60 10v86M120 24v86"/>
+              <path d="M90 74s-17-17-17-30a17 17 0 0 1 34 0c0 13-17 30-17 30Z" fill="#E3ECEA"/>
+              <circle cx="90" cy="44" r="6"/>
+            </g>
+          </svg>
+          <figcaption data-i18n="phMap">Скриншот карты 2ГИС с меткой клиники • 1200×900</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= ПОДВАЛ ================= -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <p><strong data-i18n="legalName">«ЭлДент», семейная стоматология (демо-клиника)</strong></p>
+        <p class="small muted" data-i18n="requisites">Реквизиты для примера: ИНН 00000000000000, лицензия № 0000.</p>
+        <p class="small muted" data-i18n="disclaimer">Информация на сайте не является публичной офертой и не заменяет консультацию врача. Имеются противопоказания, необходима консультация специалиста. Клиника, врачи, цены и адрес вымышлены для демонстрации.</p>
+      </div>
+      <nav data-i18n-attr="aria-label:footerNav" aria-label="Навигация в подвале">
+        <a href="#services" data-i18n="navServices">Услуги и цены</a>
+        <a href="#doctors" data-i18n="navDoctors">Врачи</a>
+        <a href="#about" data-i18n="navAbout">О клинике</a>
+        <a href="#contacts" data-i18n="navContacts">Контакты</a>
+        <a href="#booking" data-i18n="book">Записаться</a>
+        <a href="#policy" data-policy aria-haspopup="dialog" data-i18n="policyTitle">Политика конфиденциальности</a>
+      </nav>
+    </div>
+
+    <!-- Плашка разработчика. Контакты задаются в CONFIG -->
+    <div class="dev">
+      <div class="wrap dev__in">
+        <p id="devText">Демо-проект для портфолио — SiteLabKG. Хотите такой же сайт для вашего бизнеса? Свяжитесь со мной:</p>
+        <div class="dev__links">
+          <a class="btn btn--ghost btn--small" id="devWa" href="https://wa.me/996220149714" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 20.500l1.300-4.300a8.500 8.500 0 1 1 3.100 3.100Z"/><path d="M8.800 8.500c.3-.7.9-.8 1.400-.5l1 2.200-.8 1c.8 1.600 2 2.700 3.600 3.400l.9-.9 2.100 1c.2 1.200-1 2-2.200 1.800-3.200-.4-6.200-3.500-6.500-6.300 0-.7.2-1.300.5-1.700Z"/></g></svg>
+            WhatsApp
+          </a>
+          <a class="btn btn--ghost btn--small" id="devTg" href="https://t.me/SiteLabKG" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11.500l5.500 2L18 7.500l-7 7.500v5l3-3.500 4 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            Telegram
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ =================
+       Текст берётся из I18N (policySections), реквизиты — из CONFIG -->
+  <dialog class="policy" id="policy" aria-labelledby="policyHeading">
+    <div class="policy__head">
+      <h2 id="policyHeading" data-i18n="policyTitle">Политика конфиденциальности</h2>
+      <button type="button" class="icon-btn" data-policy-close data-i18n-attr="aria-label:close" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="policy__body" id="policyBody" tabindex="0" role="region" aria-labelledby="policyHeading"></div>
+    <div class="policy__foot">
+      <button type="button" class="btn btn--primary btn--small" data-policy-close data-i18n="close">Закрыть</button>
+    </div>
+  </dialog>
+
+  <script>
+  'use strict';
+
+  /* =====================================================================
+     НАСТРОЙКИ — всё, что обычно меняют под клиента, находится здесь
+     ===================================================================== */
+  const CONFIG = {
+    // Контакты разработчика (плашка в самом низу сайта)
+    brandName: "SiteLabKG",
+    authorWhatsapp: "996220149714",
+    authorTelegram: "SiteLabKG",
+
+    // Клиника. Проект демонстрационный: здесь номер аккаунта-черновика разработчика.
+    clinicName: "ЭлДент",
+    clinicWhatsapp: "996558478808",  // номер для заявок, только цифры
+    clinicPhoneDisplay: "+996 (558) 478-808",  // этот же номер так, как он виден на странице
+    address: {
+      ru: "г. Бишкек, ул. Киевская, 95",
+      ky: "Бишкек ш., Киев көчөсү, 95"
+    },
+
+    // Оператор персональных данных (подставьте реквизиты настоящей клиники).
+    // Адрес и телефон берутся из полей выше, чтобы не повторять их дважды.
+    operator: {
+      name: {
+        ru: "Демо-проект стоматологической клиники «ЭлДент»",
+        ky: "«ЭлДент» стоматология клиникасынын демо-долбоору"
+      },
+      inn: "00000000000000",   // пример, не настоящий ИНН
+      email: ""                // пока пусто — строка с почтой в политике не показывается
+    },
+    policy: {
+      updated: "05.12.2026",   // дата редакции: меняйте при каждой правке текста
+      retentionMonths: 12,     // сколько хранится переписка после последнего обращения
+      isDemo: true             // false — убрать абзац о демо-версии
+    },
+
+    // Ссылки 2ГИС (координаты — центр Бишкека)
+    twoGisUrl: "https://2gis.kg/bishkek/geo/74.603629%2C42.875576",
+    twoGisRouteUrl: "https://2gis.kg/bishkek/directions/points/%7C74.603629%2C42.875576",
+
+    // График: минуты от полуночи, дни 1 = понедельник … 6 = суббота, 0 = воскресенье
+    schedule: { open: 9 * 60, close: 20 * 60, workDays: [1, 2, 3, 4, 5, 6], utcOffsetMin: 6 * 60 },
+
+    // Предварительная запись: шаг времени и на сколько дней вперёд можно выбрать дату
+    booking: { slotMinutes: 30, horizonDays: 30 },
+
+    // Антиспам
+    minFillMs: 2000,
+    rateLimitMs: 30000,
+    commentMax: 300
+  };
+
+  /* =====================================================================
+     ПРАЙС-ЛИСТ — единственный источник услуг и для таблицы, и для формы
+     ===================================================================== */
+  const CATEGORIES = [
+    {
+      id: "therapy",
+      name: { ru: "Терапия и лечение кариеса", ky: "Терапия жана кариести дарылоо" },
+      note: { ru: "Лечим с анестезией и сохраняем зуб, пока это возможно.", ky: "Оорутпоочу менен дарылап, мүмкүн болушунча тишти сактап калабыз." },
+      items: [
+        { id: "consult", price: 500, name: { ru: "Осмотр и консультация", ky: "Кароо жана кеңеш берүү" }, desc: { ru: "Осмотр, план лечения и расчёт стоимости", ky: "Кароо, дарылоо планы жана баасын эсептөө" } },
+        { id: "caries", price: 2000, name: { ru: "Лечение кариеса", ky: "Кариести дарылоо" }, desc: { ru: "Анестезия и световая пломба", ky: "Оорутпоочу укол жана жарык менен катуучу пломба" } },
+        { id: "pulpitis", price: 4000, name: { ru: "Лечение пульпита (1 канал)", ky: "Пульпитти дарылоо (1 канал)" }, desc: { ru: "Лечение канала с контрольным снимком", ky: "Каналды дарылоо жана текшерүү сүрөтү" } },
+        { id: "restoration", price: 3500, name: { ru: "Эстетическая реставрация", ky: "Эстетикалык калыбына келтирүү" }, desc: { ru: "Восстановление формы и цвета переднего зуба", ky: "Алдыңкы тиштин формасын жана түсүн калыбына келтирүү" } }
+      ]
+    },
+    {
+      id: "kids",
+      name: { ru: "Детский приём", ky: "Балдарды кабыл алуу" },
+      note: { ru: "Начинаем со знакомства, чтобы ребёнок освоился в кабинете и не боялся кресла.", ky: "Бала кабинетке көнүп, креслодон коркпошу үчүн ишти таанышуудан баштайбыз." },
+      items: [
+        { id: "kids-visit", price: 500, name: { ru: "Приём-знакомство", ky: "Таанышуу кабыл алуусу" }, desc: { ru: "Мягкий осмотр без лечения и советы родителям", ky: "Дарылоосуз жумшак кароо жана ата-энелерге кеңеш" } },
+        { id: "kids-caries", price: 1500, name: { ru: "Лечение кариеса молочного зуба", ky: "Сүт тиштин кариесин дарылоо" }, desc: { ru: "Щадящая обработка и пломба по возрасту", ky: "Аяр тазалоо жана жашына ылайык пломба" } },
+        { id: "kids-sealant", price: 1000, name: { ru: "Герметизация фиссур (1 зуб)", ky: "Фиссураларды герметиктөө (1 тиш)" }, desc: { ru: "Защита жевательной поверхности от кариеса", ky: "Тиштин чайноочу бетин кариестен коргоо" } },
+        { id: "kids-extract", price: 700, name: { ru: "Удаление молочного зуба", ky: "Сүт тишти жулуу" }, desc: { ru: "С обезболивающим гелем или анестезией", ky: "Оорутпоочу гель же укол менен" } }
+      ]
+    },
+    {
+      id: "hygiene",
+      name: { ru: "Профессиональная гигиена", ky: "Кесипкөй гигиена" },
+      note: { ru: "Снимаем налёт и камень, показываем, как ухаживать за зубами дома.", ky: "Тиштеги кир менен ташты тазалап, үйдө кантип кароону көрсөтөбүз." },
+      items: [
+        { id: "hygiene-full", price: 3500, name: { ru: "Комплексная чистка", ky: "Комплекстүү тазалоо" }, desc: { ru: "Ультразвук, Air Flow и полировка", ky: "Ультраүн, Air Flow жана жылмалоо" } },
+        { id: "hygiene-us", price: 2000, name: { ru: "Ультразвуковая чистка", ky: "Ультраүн менен тазалоо" }, desc: { ru: "Удаление зубного камня", ky: "Тиш ташын тазалоо" } },
+        { id: "fluoride", price: 800, name: { ru: "Фторирование", ky: "Фтор менен каптоо" }, desc: { ru: "Укрепление эмали после чистки", ky: "Тазалоодон кийин эмалды бекемдөө" } }
+      ]
+    },
+    {
+      id: "surgery",
+      name: { ru: "Хирургия и удаление", ky: "Хирургия жана тиш жулуу" },
+      note: { ru: "Перед удалением объясняем, можно ли сохранить зуб и что делать после.", ky: "Жулаардан мурун тишти сактап калууга болобу жана кийин эмне кылуу керектигин түшүндүрөбүз." },
+      items: [
+        { id: "extract", price: 1500, name: { ru: "Удаление зуба", ky: "Тишти жулуу" }, desc: { ru: "Простое удаление под анестезией", ky: "Оорутпоочу менен жөнөкөй жулуу" } },
+        { id: "extract-complex", price: 3000, name: { ru: "Сложное удаление", ky: "Татаал жулуу" }, desc: { ru: "Разрушенный зуб или несколько корней", ky: "Бузулган же бир нече тамырлуу тиш" } },
+        { id: "wisdom", price: 4000, name: { ru: "Удаление зуба мудрости", ky: "Акыл тишти жулуу" }, desc: { ru: "С предварительным снимком и контролем после", ky: "Алдын ала сүрөткө тартуу жана кийинки көзөмөл менен" } }
+      ]
+    },
+    {
+      id: "prosthetics",
+      name: { ru: "Протезирование", ky: "Протездөө" },
+      note: { ru: "Подбираем вариант под состояние зубов и ваш бюджет, без давления.", ky: "Тиштин абалына жана бюджетиңизге ылайык вариантты таңуулабай тандайбыз." },
+      items: [
+        { id: "crown-metal", price: 6000, name: { ru: "Металлокерамическая коронка", ky: "Металлокерамика коронкасы" }, desc: { ru: "За один зуб, включая примерку", ky: "Бир тишке, өлчөп көрүү менен" } },
+        { id: "crown-zirconia", price: 12000, name: { ru: "Циркониевая коронка", ky: "Цирконий коронкасы" }, desc: { ru: "Прочная и близкая по цвету к вашим зубам", ky: "Бекем жана өз тишиңиздин түсүнө жакын" } },
+        { id: "denture", price: 15000, name: { ru: "Съёмный протез", ky: "Алынуучу протез" }, desc: { ru: "На одну челюсть", ky: "Бир жаакка" } }
+      ]
+    }
+  ];
+
+  /* =====================================================================
+     ТЕКСТЫ ИНТЕРФЕЙСА (RU / KG)
+     ===================================================================== */
+  const I18N = {
+    ru: {
+      title: "ЭлДент — семейная стоматология в Бишкеке (демо)",
+      metaDesc: "Демо-сайт семейной стоматологии в Бишкеке: цены в сомах, врачи, запись через WhatsApp, карта 2ГИС.",
+      skip: "Перейти к содержимому",
+      brandSub: "семейная стоматология",
+      navLabel: "Основное меню", footerNav: "Навигация в подвале",
+      navServices: "Услуги и цены", navDoctors: "Врачи", navAbout: "О клинике", navContacts: "Контакты",
+      langLabel: "Язык сайта", book: "Записаться",
+      menuOpen: "Открыть меню", menuClose: "Закрыть меню",
+      heroTitle: "Бережная стоматология для всей семьи в\u00A0Бишкеке\u00A0— без боли и\u00A0навязанных услуг",
+      heroLead: "Называем цену до начала лечения и записываем на конкретное время, чтобы вы не ждали в очереди.",
+      heroCta: "Записаться на приём", heroPrices: "Посмотреть цены",
+      phCabinet: "Фото стоматологического кабинета • 1200×900", altCabinet: "Стоматологический кабинет",
+      phInterior: "Фото интерьера клиники • 1200×900",
+      phDoc1: "Фото врача-терапевта • 600×800",
+      phDoc2: "Фото детского стоматолога • 600×800",
+      phDoc3: "Фото стоматолога-хирурга • 600×800",
+      hoursTitle: "График работы", hoursLine: "Пн–Сб: 09:00–20:00", hoursFull: "Пн–Сб: 09:00–20:00, вс — выходной",
+      days: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+      hoursShort: "09–20", dayOff: "вых.",
+      openNow: "Сейчас открыто. Закрываемся в 20:00",
+      opensToday: "Сейчас закрыто. Откроемся сегодня в 09:00",
+      opensTomorrow: "Сейчас закрыто. Откроемся завтра в 09:00",
+      opensMonday: "Сейчас закрыто. Откроемся в понедельник в 09:00",
+      servicesLead: "Цены указаны в сомах «от»: точная сумма зависит от состояния зуба. Вы узнаете её на осмотре, до начала работы.",
+      tabsLabel: "Категории услуг", choose: "Выбрать услугу", priceFrom: "от {n} сом", demoPrices: "Цены демонстрационные.",
+      doctorsTitle: "Врачи клиники", doctorsLead: "Три специалиста, которые закрывают большинство задач семьи.", expLabel: "лет стажа",
+      doc1Name: "Айгерим Сапарова", doc1Role: "Врач-терапевт", doc1Spec: "Кариес, пульпит, эстетические реставрации",
+      doc1How: "Сначала показывает проблему на снимке и объясняет варианты, потом начинает лечение.",
+      doc2Name: "Динара Асанова", doc2Role: "Детский стоматолог", doc2Spec: "Молочные зубы, герметизация, профилактика",
+      doc2How: "Не торопит ребёнка: знакомит с инструментами в игре и делает паузы, когда нужно.",
+      doc3Name: "Тимур Бекенов", doc3Role: "Стоматолог-хирург", doc3Spec: "Удаление зубов, в том числе зубов мудрости",
+      doc3How: "Заранее объясняет, как пройдёт удаление и что делать дома, и остаётся на связи после.",
+      aboutText: "«ЭлДент» — небольшая семейная клиника: сюда приходят и родители, и дети. Мы простыми словами объясняем, что происходит с зубом, и не добавляем в план то, без чего можно обойтись.",
+      stepsTitle: "Как проходит приём",
+      step1Title: "Осмотр и консультация", step1Text: "Врач выслушает жалобы, осмотрит зубы и при необходимости сделает снимок.",
+      step2Title: "Точный план и фиксация цены", step2Text: "До начала работы вы получаете план и стоимость в сомах. Если по ходу лечения что-то меняется, сначала обсуждаем это с вами.",
+      step3Title: "Бережное лечение без боли", step3Text: "Работаем с анестезией, делаем паузу по вашему сигналу и даём рекомендации на дом.",
+      bookingTitle: "Запись через WhatsApp",
+      bookingLead: "Заполните форму, и откроется WhatsApp с готовым сообщением. Нажмите в чате «Отправить», и администратор подтвердит время.",
+      privacy: "Сайт не хранит ваши данные: он только подставляет их в сообщение WhatsApp.",
+      fName: "Имя и фамилия пациента", fNamePh: "Например, Алибек Осмонов",
+      fPhone: "Номер телефона",
+      fService: "Стоматологическая услуга", fServicePh: "Выберите услугу",
+      fDate: "Желаемая дата", fDatePh: "Выберите день",
+      fTime: "Желаемое время", fTimePh: "Выберите время",
+      fComment: "Что вас беспокоит?", optional: "(необязательно)",
+      fCommentPh: "Например: болит зуб при жевании, появилась чувствительность или хочу пройти профилактический осмотр",
+      notice: "Это предварительная заявка. Дата и время — ваше пожелание: запись действует после подтверждения администратором.",
+      demoRecipient: "Это демо-сайт: заявку получит разработчик ({brand}), а не настоящая клиника.",
+      close: "Закрыть", prevMonth: "Предыдущий месяц", nextMonth: "Следующий месяц", calNote: "Воскресенье — выходной.",
+      months: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
+      monthsInDate: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+      weekdays: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"],
+      dateFormat: "{d} {m} {y} ({w})",
+      submit: "Записаться через WhatsApp",
+      fallbackText: "WhatsApp не открылся?", fallbackLink: "Напишите нам по прямой ссылке",
+      errName: "Напишите имя и фамилию.",
+      errPhone: "Введите номер полностью: +996 и ещё 9 цифр.",
+      errService: "Выберите услугу из списка.",
+      errDate: "Выберите день в календаре.",
+      errTime: "Выберите время из списка.",
+      errForm: "Проверьте отмеченные поля.",
+      sent: "Открываем WhatsApp. Нажмите в чате «Отправить» и дождитесь подтверждения: запись ещё не подтверждена.",
+      wait: "Заявка уже подготовлена. Отправить ещё раз можно через {n} сек.",
+      waHello: "Здравствуйте! Хочу записаться на приём в стоматологию «{clinic}».",
+      waInfo: "Информация о пациенте:",
+      waName: "Имя и фамилия", waPhone: "Номер телефона", waService: "Услуга", waDate: "Желаемая дата", waTime: "Желаемое время",
+      waComment: "Что меня беспокоит:",
+      waBye: "Буду ждать подтверждения записи. Спасибо!",
+      contactsTitle: "Контакты и\u00A0как добраться", addressLabel: "Адрес",
+      route: "Открыть маршрут в 2ГИС", openGis: "Открыть в приложении 2ГИС",
+      phMap: "Скриншот карты 2ГИС с меткой клиники • 1200×900", altMap: "Клиника на карте 2ГИС",
+      legalName: "«ЭлДент», семейная стоматология (демо-клиника)",
+      requisites: "Реквизиты для примера: ИНН {inn}, лицензия № 0000.",
+      disclaimer: "Информация на сайте не является публичной офертой и не заменяет консультацию врача. Имеются противопоказания, необходима консультация специалиста. Клиника, врачи, цены и адрес вымышлены для демонстрации.",
+      devText: "Демо-проект для портфолио — {brand}. Хотите такой же сайт для вашего бизнеса? Свяжитесь со мной:",
+      consentPre: "Я согласен(на) на обработку персональных данных в соответствии с ",
+      consentLink: "Политикой конфиденциальности",
+      consentPost: "",
+      errConsent: "Чтобы отправить заявку, отметьте согласие на обработку данных.",
+      commentHint: "Не указывайте диагнозы и лишние сведения о здоровье.",
+      waConsent: "Согласие на обработку персональных данных даю (Политика конфиденциальности, редакция от {date}).",
+      policyTitle: "Политика конфиденциальности",
+      policyUpdated: "Редакция от {date}",
+      policyDemo: "Это демонстрационный сайт. Клиника вымышлена, а заявки получает разработчик ({brand}). Не вводите чужие данные и сведения о здоровье.",
+      policySections: [
+        [
+          "1. Кто обрабатывает данные (оператор)",
+          ["Оператор: {operator}, г. Бишкек", "ИНН: {inn}", "Адрес: {address}", "Телефон: {phone}", "Эл. почта: {email}"]
+        ],
+        [
+          "2. Какие данные мы получаем",
+          ["имя и фамилия пациента;", "номер телефона в формате +996;", "выбранная услуга;", "желаемые дата и время приёма;", "комментарий о том, что вас беспокоит (необязательно);", "имя пользователя и фото профиля WhatsApp — то, что видно собеседнику по вашим настройкам WhatsApp."],
+          "Врача форма не спрашивает. Если вы сами назовёте желаемого врача в комментарии или в чате, мы учтём это при записи.",
+          "Технические данные: сайт не использует cookie, рекламные и аналитические счётчики. В вашем браузере сохраняются только выбранный язык и время последней отправки формы (защита от повторных заявок). При загрузке страницы IP-адрес и сведения о браузере получают хостинг сайта и сервис шрифтов Google Fonts."
+        ],
+        [
+          "3. Зачем нужны данные",
+          ["связаться с вами по телефону или в WhatsApp;", "подтвердить или уточнить запись на приём;", "ответить на вопросы и проконсультировать о записи и услугах."],
+          "Мы не используем данные для рекламных рассылок без вашего отдельного согласия."
+        ],
+        [
+          "4. Основание и согласие",
+          "Мы обрабатываем данные с вашего добровольного согласия в соответствии с Цифровым кодексом Кыргызской Республики от 31 июля 2025 года № 178. Вы даёте согласие, отмечая галочку в форме записи.",
+          "Без согласия форму отправить нельзя, но вы можете записаться по телефону. Если записываете ребёнка, согласие даёт родитель или другой законный представитель.",
+          "Сведения о здоровье закон относит к особо защищаемым (специальным) категориям. Не указывайте в комментарии диагнозы и лишние подробности: медицинские вопросы лучше обсудить с врачом на приёме."
+        ],
+        [
+          "5. Как обрабатываются и защищаются данные",
+          "Сайт не отправляет и не хранит заявку на своём сервере: он составляет текст сообщения и открывает WhatsApp. Данные поступают к нам, только когда вы нажмёте в чате «Отправить».",
+          "Полученные сообщения мы читаем, уточняем и используем для записи. Доступ к ним есть только у тех, кто занимается записью; устройства защищены паролем."
+        ],
+        [
+          "6. Кому передаются данные",
+          "Мы не продаём данные и не передаём их третьим лицам, кроме случаев, предусмотренных законодательством Кыргызской Республики, и сервисов, без которых связь с вами невозможна:",
+          ["WhatsApp (компания Meta) — доставка и хранение сообщений;", "оператор телефонной связи — если мы вам звоним."],
+          "Серверы WhatsApp находятся за пределами Кыргызской Республики. Отмечая согласие и отправляя сообщение, вы соглашаетесь на такую трансграничную передачу. WhatsApp обрабатывает данные также по своим правилам."
+        ],
+        [
+          "7. Срок хранения и удаление",
+          "Согласие действует до достижения целей обработки или до его отзыва. Переписку по заявке мы удаляем не позднее чем через {months} мес. после последнего обращения, если закон не требует хранить данные дольше. Копии на стороне WhatsApp и в вашем телефоне регулируются настройками этих сервисов и устройств."
+        ],
+        [
+          "8. Ваши права",
+          ["узнать, обрабатываются ли ваши данные, зачем и кому они передаются;", "получить копию своих данных;", "потребовать уточнить или исправить их;", "потребовать заблокировать (ограничить обработку) или удалить их;", "возразить против обработки;", "отозвать согласие в любой момент."],
+          "Чтобы воспользоваться правом, позвоните или напишите нам в WhatsApp по номеру {phone} либо обратитесь по адресу: {address}. Отозвать согласие так же просто, как дать: достаточно одного сообщения.",
+          "Или напишите на {email}.",
+          "На запрос о ваших данных, их исправление и на возражение мы отвечаем в срок до 7 рабочих дней. Если вы считаете, что ваши права нарушены, обратитесь в Государственное агентство по защите персональных данных при Кабинете Министров Кыргызской Республики (dpa.gov.kg) или в суд."
+        ],
+        [
+          "9. Изменения политики",
+          "Мы можем обновлять этот текст. Актуальная редакция всегда доступна на этой странице. Если изменятся цели обработки или получатели данных, мы заново попросим ваше согласие."
+        ]
+      ]
+    },
+
+    ky: {
+      title: "ЭлДент — Бишкектеги үй-бүлөлүк стоматология (демо)",
+      metaDesc: "Бишкектеги үй-бүлөлүк стоматологиянын демо-сайты: сом менен баалар, дарыгерлер, WhatsApp аркылуу жазылуу, 2ГИС картасы.",
+      skip: "Мазмунга өтүү",
+      brandSub: "үй-бүлөлүк стоматология",
+      navLabel: "Негизги меню", footerNav: "Төмөнкү меню",
+      navServices: "Кызматтар жана баалар", navDoctors: "Дарыгерлер", navAbout: "Клиника жөнүндө", navContacts: "Байланыш",
+      langLabel: "Сайттын тили", book: "Жазылуу",
+      menuOpen: "Менюну ачуу", menuClose: "Менюну жабуу",
+      heroTitle: "Бишкекте бүт үй-\u2060бүлө үчүн аяр стоматология\u00A0— оорутпай жана ашыкча кызмат таңуулабай",
+      heroLead: "Дарылоо башталганга чейин баасын айтабыз жана так убакытка жазабыз, ошондуктан кезек күтпөйсүз.",
+      heroCta: "Кабыл алууга жазылуу", heroPrices: "Бааларды көрүү",
+      phCabinet: "Стоматология кабинетинин сүрөтү • 1200×900", altCabinet: "Стоматология кабинети",
+      phInterior: "Клиниканын ички көрүнүшүнүн сүрөтү • 1200×900",
+      phDoc1: "Терапевт-дарыгердин сүрөтү • 600×800",
+      phDoc2: "Балдар стоматологунун сүрөтү • 600×800",
+      phDoc3: "Хирург-стоматологдун сүрөтү • 600×800",
+      hoursTitle: "Иштөө убактысы", hoursLine: "Дш–Иш: 09:00–20:00", hoursFull: "Дш–Иш: 09:00–20:00, жекшемби — дем алыш",
+      days: ["Дш", "Шш", "Шр", "Бш", "Жм", "Иш", "Жк"],
+      hoursShort: "09–20", dayOff: "жабык",
+      openNow: "Азыр ачык. Жабылуу убактысы: 20:00",
+      opensToday: "Азыр жабык. Бүгүн ачылуу убактысы: 09:00",
+      opensTomorrow: "Азыр жабык. Эртең ачылуу убактысы: 09:00",
+      opensMonday: "Азыр жабык. Дүйшөмбүдө ачылуу убактысы: 09:00",
+      servicesLead: "Баалар сом менен, эң төмөнкү чеги көрсөтүлгөн: так сумма тиштин абалына жараша болот. Аны кароо учурунда, иш башталганга чейин билесиз.",
+      tabsLabel: "Кызмат түрлөрү", choose: "Кызматты тандоо", priceFrom: "{n} сомдон баштап", demoPrices: "Баалар көрсөтмө үчүн гана.",
+      doctorsTitle: "Клиниканын дарыгерлери", doctorsLead: "Үй-бүлөнүн көпчүлүк маселесин чече алган үч адис.", expLabel: "жылдык тажрыйба",
+      doc1Name: "Айгерим Сапарова", doc1Role: "Терапевт-дарыгер", doc1Spec: "Кариес, пульпит, эстетикалык калыбына келтирүү",
+      doc1How: "Адегенде маселени сүрөттөн көрсөтүп, жолдорун түшүндүрөт, андан кийин дарылоону баштайт.",
+      doc2Name: "Динара Асанова", doc2Role: "Балдар стоматологу", doc2Spec: "Сүт тиштер, герметиктөө, алдын алуу",
+      doc2How: "Баланы шаштырбайт: аспаптарды оюн аркылуу тааныштырат, керек болсо тыныгуу берет.",
+      doc3Name: "Тимур Бекенов", doc3Role: "Хирург-стоматолог", doc3Spec: "Тиш жулуу, анын ичинде акыл тиштер",
+      doc3How: "Тиш кантип жулунарын жана үйдө эмне кылуу керектигин алдын ала түшүндүрөт, кийин да байланышта болот.",
+      aboutText: "«ЭлДент» — чакан үй-бүлөлүк клиника: бизге ата-энелер да, балдар да келет. Тиш менен эмне болуп жатканын жөнөкөй тил менен түшүндүрөбүз жана ансыз деле боло турган нерсени планга кошпойбуз.",
+      stepsTitle: "Кабыл алуу кантип өтөт",
+      step1Title: "Кароо жана кеңеш берүү", step1Text: "Дарыгер даттанууңузду угуп, тиштериңизди карайт, керек болсо сүрөткө тартат.",
+      step2Title: "Так план жана бекитилген баа", step2Text: "Иш башталганга чейин планды жана сом менен баасын аласыз. Дарылоо учурунда бир нерсе өзгөрсө, адегенде сиз менен кеңешебиз.",
+      step3Title: "Оорутпай, аяр дарылоо", step3Text: "Оорутпоочу менен иштейбиз, сиз белги берсеңиз тыныгабыз жана үйгө кеңештерди беребиз.",
+      bookingTitle: "WhatsApp аркылуу жазылуу",
+      bookingLead: "Форманы толтурсаңыз, даяр билдирүүсү бар WhatsApp ачылат. Чатта «Жөнөтүү» баскычын басыңыз, администратор убакытты тастыктайт.",
+      privacy: "Сайт маалыматыңызды сактабайт: аны WhatsApp билдирүүсүнө гана кошуп берет.",
+      fName: "Бейтаптын аты-жөнү", fNamePh: "Мисалы, Алибек Осмонов",
+      fPhone: "Телефон номери",
+      fService: "Стоматологиялык кызмат", fServicePh: "Кызматты тандаңыз",
+      fDate: "Каалаган күн", fDatePh: "Күндү тандаңыз",
+      fTime: "Каалаган убакыт", fTimePh: "Убакытты тандаңыз",
+      fComment: "Сизди эмне тынчсыздандырууда?", optional: "(милдеттүү эмес)",
+      fCommentPh: "Мисалы: чайнаганда тишим ооруйт, тиш сезгич болуп калды же алдын алуу кароосунан өткүм келет",
+      notice: "Бул алдын ала өтүнмө. Күн менен убакыт — сиздин каалооңуз: жазылуу администратор тастыктагандан кийин гана күчүнө кирет.",
+      demoRecipient: "Бул демо-сайт: өтүнмө чыныгы клиникага эмес, иштеп чыгуучуга ({brand}) келет.",
+      close: "Жабуу", prevMonth: "Мурунку ай", nextMonth: "Кийинки ай", calNote: "Жекшемби — дем алыш.",
+      months: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
+      monthsInDate: ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"],
+      weekdays: ["жекшемби", "дүйшөмбү", "шейшемби", "шаршемби", "бейшемби", "жума", "ишемби"],
+      dateFormat: "{d}-{m}, {y} ({w})",
+      submit: "WhatsApp аркылуу жазылуу",
+      fallbackText: "WhatsApp ачылган жокпу?", fallbackLink: "Түз шилтеме аркылуу жазыңыз",
+      errName: "Атыңызды жана фамилияңызды жазыңыз.",
+      errPhone: "Номерди толук жазыңыз: +996 жана дагы 9 сан.",
+      errService: "Тизмеден кызматты тандаңыз.",
+      errDate: "Календардан күндү тандаңыз.",
+      errTime: "Тизмеден убакытты тандаңыз.",
+      errForm: "Белгиленген талааларды текшериңиз.",
+      sent: "WhatsApp ачылып жатат. Чатта «Жөнөтүү» баскычын басып, тастыктоону күтүңүз: жазылуу азырынча тастыктала элек.",
+      wait: "Өтүнмө даярдалды. Кайра жөнөтүүгө {n} секунддан кийин болот.",
+      waHello: "Саламатсызбы! «{clinic}» стоматологиясына кабыл алууга жазылгым келет.",
+      waInfo: "Бейтап жөнүндө маалымат:",
+      waName: "Аты-жөнү", waPhone: "Телефон номери", waService: "Кызмат", waDate: "Каалаган күн", waTime: "Каалаган убакыт",
+      waComment: "Мени эмне тынчсыздандырууда:",
+      waBye: "Жазылуумду тастыктооңузду күтөм. Рахмат!",
+      contactsTitle: "Байланыш жана кантип жетүү", addressLabel: "Дарек",
+      route: "2ГИСте маршрутту ачуу", openGis: "2ГИС тиркемесинен ачуу",
+      phMap: "Клиника белгиленген 2ГИС картасынын сүрөтү • 1200×900", altMap: "2ГИС картасындагы клиника",
+      legalName: "«ЭлДент», үй-бүлөлүк стоматология (демо-клиника)",
+      requisites: "Үлгү реквизиттер: ИНН {inn}, лицензия № 0000.",
+      disclaimer: "Сайттагы маалымат ачык оферта болуп эсептелбейт жана дарыгердин кеңешин алмаштырбайт. Каршы көрсөтмөлөр бар, адистин кеңеши зарыл. Клиника, дарыгерлер, баалар жана дарек көрсөтмө үчүн ойлоп табылган.",
+      devText: "Портфолио үчүн демо-долбоор — {brand}. Бизнесиңизге ушундай сайт керекпи? Мени менен байланышыңыз:",
+      consentPre: "Жеке маалыматтарымды ",
+      consentLink: "Купуялуулук саясатына",
+      consentPost: " ылайык иштетүүгө макулмун",
+      errConsent: "Өтүнмө жөнөтүү үчүн маалыматты иштетүүгө макулдук белгисин коюңуз.",
+      commentHint: "Диагнозду жана ден соолук тууралуу ашыкча маалыматты жазбаңыз.",
+      waConsent: "Жеке маалыматтарымды иштетүүгө макулдук берем (Купуялуулук саясаты, {date} күнкү редакция).",
+      policyTitle: "Купуялуулук саясаты",
+      policyUpdated: "{date} күнкү редакция",
+      policyDemo: "Бул демонстрациялык сайт. Клиника ойлоп табылган, өтүнмөлөр иштеп чыгуучуга ({brand}) келет. Башка адамдын маалыматын жана ден соолук тууралуу маалыматты киргизбеңиз.",
+      policySections: [
+        [
+          "1. Маалыматты ким иштетет (оператор)",
+          ["Оператор: {operator}, Бишкек ш.", "ИСН: {inn}", "Дарек: {address}", "Телефон: {phone}", "Эл. почта: {email}"]
+        ],
+        [
+          "2. Кандай маалымат алабыз",
+          ["бейтаптын аты-жөнү;", "+996 форматындагы телефон номери;", "тандалган кызмат;", "кабыл алуунун каалаган күнү жана убактысы;", "сизди эмне тынчсыздандырып жатканы тууралуу комментарий (милдеттүү эмес);", "WhatsApp'тагы атыңыз жана профиль сүрөтүңүз — WhatsApp жөндөөлөрүңүз боюнча маектешке көрүнгөн маалымат."],
+          "Форма дарыгерди сурабайт. Каалаган дарыгерди комментарийде же чатта өзүңүз атасаңыз, жазууда эске алабыз.",
+          "Техникалык маалымат: сайт cookie, жарнамалык жана аналитикалык эсептегичтерди колдонбойт. Браузериңизде тандалган тил жана форма акыркы жолу жөнөтүлгөн убакыт гана сакталат (кайталанган өтүнмөдөн коргоо). Барак жүктөлгөндө IP-дарек жана браузер тууралуу маалымат сайттын хостингине жана Google Fonts арип кызматына келет."
+        ],
+        [
+          "3. Маалымат эмне үчүн керек",
+          ["сиз менен телефон же WhatsApp аркылуу байланышуу;", "кабыл алууга жазылууну тастыктоо же тактоо;", "суроолорго жооп берүү, жазылуу жана кызматтар боюнча кеңеш берүү."],
+          "Өзүнчө макулдугуңуз болмоюнча маалыматты жарнамалык билдирүүлөр үчүн колдонбойбуз."
+        ],
+        [
+          "4. Негиз жана макулдук",
+          "Маалыматты Кыргыз Республикасынын 2025-жылдын 31-июлундагы № 178 Санарип кодексине ылайык, сиздин ыктыярдуу макулдугуңуз менен иштетебиз. Макулдукту жазылуу формасына белги коюу менен бересиз.",
+          "Макулдуксуз форма жөнөтүлбөйт, бирок телефон аркылуу жазылсаңыз болот. Баланы жаздырсаңыз, макулдукту ата-энеси же башка мыйзамдуу өкүлү берет.",
+          "Ден соолук тууралуу маалымат мыйзам боюнча өзгөчө корголуучу (атайын) категорияга кирет. Комментарийге диагнозду жана ашыкча маалыматты жазбаңыз: медициналык суроолорду дарыгер менен кабыл алуу учурунда талкуулаган жакшы."
+        ],
+        [
+          "5. Маалымат кантип иштетилет жана корголот",
+          "Сайт өтүнмөнү өз серверине жөнөтпөйт жана сактабайт: ал билдирүүнүн текстин түзүп, WhatsApp'ты ачат. Маалымат бизге чатта «Жөнөтүү» баскычын басканыңызда гана келет.",
+          "Келген билдирүүлөрдү окуп, тактап, жазылуу үчүн колдонобуз. Аларга жазылуу менен алектенгендер гана кире алат; түзмөктөр сырсөз менен корголгон."
+        ],
+        [
+          "6. Маалымат кимге берилет",
+          "Маалыматты сатпайбыз жана үчүнчү жактарга бербейбиз. Буга Кыргыз Республикасынын мыйзамдарында каралган учурлар жана сиз менен байланышуу үчүн зарыл кызматтар кирбейт:",
+          ["WhatsApp (Meta компаниясы) — билдирүүлөрдү жеткирүү жана сактоо;", "телефон байланышынын оператору — сизге чалсак."],
+          "WhatsApp серверлери Кыргыз Республикасынан тышкары жайгашкан. Макулдук белгисин коюп, билдирүү жөнөтүү менен сиз маалыматтын мындай чек ара аркылуу берилишине макул болосуз. WhatsApp маалыматты өз эрежелери боюнча да иштетет."
+        ],
+        [
+          "7. Сактоо мөөнөтү жана өчүрүү",
+          "Макулдук иштетүү максаттарына жеткенге чейин же аны кайтарып алганга чейин күчүндө болот. Эгер мыйзам узагыраак сактоону талап кылбаса, өтүнмө боюнча жазышууну акыркы кайрылуудан кийин {months} айдан кечиктирбей өчүрөбүз. WhatsApp тарабындагы жана телефонуңуздагы көчүрмөлөр ошол кызматтардын жана түзмөктөрдүн жөндөөлөрүнө жараша болот."
+        ],
+        [
+          "8. Сиздин укуктарыңыз",
+          ["маалыматыңыз иштетилип жатабы, эмне үчүн жана кимге берилерин билүү;", "маалыматыңыздын көчүрмөсүн алуу;", "аны тактоону же оңдоону талап кылуу;", "бөгөттөөнү (иштетүүнү чектөөнү) же өчүрүүнү талап кылуу;", "иштетүүгө каршы болуу;", "макулдукту каалаган убакта кайтарып алуу."],
+          "Укугуңузду пайдалануу үчүн {phone} номерине чалыңыз же WhatsApp'ка жазыңыз, же төмөнкү дарекке кайрылыңыз: {address}. Макулдукту кайтарып алуу аны берүүдөй эле жеңил: бир билдирүү жетиштүү.",
+          "Же {email} дарегине жазыңыз.",
+          "Маалыматыңыз тууралуу суроого, аны оңдоо өтүнүчүнө жана каршы пикирге 7 жумуш күнүнө чейин жооп беребиз. Укуктарыңыз бузулду деп эсептесеңиз, Кыргыз Республикасынын Министрлер Кабинетине караштуу Жеке маалыматтарды коргоо боюнча мамлекеттик агенттикке (dpa.gov.kg) же сотко кайрылыңыз."
+        ],
+        [
+          "9. Саясаттагы өзгөртүүлөр",
+          "Бул текстти жаңыртышыбыз мүмкүн. Актуалдуу редакциясы ар дайым ушул баракта жеткиликтүү. Иштетүү максаттары же маалымат алуучулар өзгөрсө, макулдугуңузду кайра сурайбыз."
+        ]
+      ]
+    }
+  };
+
+  /* =====================================================================
+     ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+     ===================================================================== */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const LOADED_AT = Date.now();
+
+  let lang = "ru";
+  const fill = (text, vars = {}) =>
+    String(text).replace(/\{(\w+)\}/g, (m, name) => (name in vars ? vars[name] : m));
+  const t = (key, vars) => fill(I18N[lang][key], vars);
+
+  // Хранилище может быть недоступно (приватный режим, запрет в настройках)
+  function storageGet(kind, key) {
+    try { return window[kind].getItem(key); } catch (e) { return null; }
+  }
+  function storageSet(kind, key, value) {
+    try { window[kind].setItem(key, value); } catch (e) { /* работаем без сохранения */ }
+  }
+
+  // Создание элемента: текст только через textContent, никакого innerHTML
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  const formatNumber = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+  const priceText = (n) => t("priceFrom", { n: formatNumber(n) });
+  const findService = (id) => {
+    for (const cat of CATEGORIES) {
+      const item = cat.items.find((i) => i.id === id);
+      if (item) return item;
+    }
+    return null;
+  };
+
+  // Санитизация пользовательского ввода перед сборкой сообщения
+  function sanitize(value, maxLength) {
+    const clean = String(value)
+      .replace(/<[^>]*>/g, " ")                  // HTML-теги
+      .replace(/[<>]/g, " ")                     // оставшиеся угловые скобки
+      .replace(/\p{Cs}/gu, "")                   // «половинки» эмодзи, ломающие encodeURIComponent
+      .replace(/[\u0000-\u001F\u007F-\u009F\u200B\u200E\u200F\u2028-\u202E\u2060-\u2069\uFEFF]/g, " ") // управляющие
+      .replace(/\s+/g, " ")
+      .trim();
+    return Array.from(clean).slice(0, maxLength).join("").trim(); // режем по символам, а не по байтам
+  }
+
+  /* =====================================================================
+     МАСКА ТЕЛЕФОНА  +996 XXX XXX XXX
+     ===================================================================== */
+  // Возвращает только 9 «местных» цифр из любого варианта ввода
+  function localDigits(value) {
+    const raw = String(value).trim();
+    let digits = raw.startsWith("+996") ? raw.slice(4).replace(/\D/g, "") : raw.replace(/\D/g, "");
+    if (digits.length > 9 && digits.startsWith("996")) digits = digits.slice(3); // ввели код страны повторно
+    if (digits.startsWith("0")) digits = digits.slice(1);                        // 0555… → 555…
+    return digits.slice(0, 9);
+  }
+
+  function formatPhone(digits) {
+    let out = "+996 " + digits.slice(0, 3);
+    if (digits.length > 3) out += " " + digits.slice(3, 6);
+    if (digits.length > 6) out += " " + digits.slice(6, 9);
+    return out;
+  }
+
+  const PHONE_RE = /^\+996\d{9}$/;
+  const normalizePhone = (value) => String(value).replace(/[\s\-()]/g, "");
+
+  function initPhoneMask(input) {
+    input.addEventListener("focus", () => { if (!input.value) input.value = "+996 "; });
+    input.addEventListener("blur", () => { if (!localDigits(input.value)) input.value = ""; });
+    input.addEventListener("input", () => {
+      const caret = input.selectionStart ?? input.value.length;
+      const atEnd = caret >= input.value.length;
+      const digitsBefore = input.value.slice(0, caret).replace(/\D/g, "").length;
+      input.value = formatPhone(localDigits(input.value));
+      if (atEnd) return;
+      // Возвращаем курсор после той же по счёту цифры, чтобы можно было править в середине
+      let pos = 0, seen = 0;
+      while (pos < input.value.length && seen < digitsBefore) {
+        if (/\d/.test(input.value[pos])) seen++;
+        pos++;
+      }
+      pos = Math.max(pos, 5);
+      input.setSelectionRange(pos, pos);
+    });
+    input.addEventListener("paste", (event) => {
+      const text = event.clipboardData && event.clipboardData.getData("text");
+      if (!text || text.replace(/\D/g, "").length < 9) return; // короткий фрагмент вставится обычным образом
+      event.preventDefault();
+      input.value = formatPhone(localDigits(text));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }
+
+  /* =====================================================================
+     ПРАЙС: вкладки и строки
+     ===================================================================== */
+  let activeCategory = CATEGORIES[0].id;
+
+  function renderPrices() {
+    const tabs = $("#tabs");
+    const panels = $("#panels");
+    tabs.replaceChildren();
+    panels.replaceChildren();
+
+    CATEGORIES.forEach((cat) => {
+      const selected = cat.id === activeCategory;
+
+      const tab = el("button", "tab", cat.name[lang]);
+      tab.type = "button";
+      tab.id = "tab-" + cat.id;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-selected", String(selected));
+      tab.setAttribute("aria-controls", "panel-" + cat.id);
+      tab.tabIndex = selected ? 0 : -1;
+      tab.addEventListener("click", () => selectCategory(cat.id));
+      tabs.append(tab);
+
+      const panel = el("div", "panel");
+      panel.id = "panel-" + cat.id;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.hidden = !selected;
+      panel.append(el("p", "panel__note", cat.note[lang]));
+
+      const list = el("ul", "prices");
+      cat.items.forEach((item) => {
+        const row = el("li", "price-row");
+        const info = el("div");
+        info.append(el("h3", "", item.name[lang]), el("p", "", item.desc[lang]));
+
+        const buy = el("div", "price-row__buy");
+        const button = el("button", "btn btn--ghost btn--small", t("choose"));
+        button.type = "button";
+        button.setAttribute("aria-label", t("choose") + ": " + item.name[lang]);
+        button.addEventListener("click", () => chooseService(item.id));
+        buy.append(el("span", "price", priceText(item.price)), button);
+
+        row.append(info, buy);
+        list.append(row);
+      });
+      panel.append(list);
+      panels.append(panel);
+    });
+  }
+
+  function selectCategory(id) {
+    activeCategory = id;
+    CATEGORIES.forEach((cat) => {
+      const selected = cat.id === id;
+      const tab = $("#tab-" + cat.id);
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      $("#panel-" + cat.id).hidden = !selected;
+    });
+  }
+
+  // Управление вкладками с клавиатуры
+  function initTabsKeyboard() {
+    $("#tabs").addEventListener("keydown", (event) => {
+      const index = CATEGORIES.findIndex((c) => c.id === activeCategory);
+      const last = CATEGORIES.length - 1;
+      let next = null;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = index === last ? 0 : index + 1;
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = index === 0 ? last : index - 1;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = last;
+      if (next === null) return;
+      event.preventDefault();
+      selectCategory(CATEGORIES[next].id);
+      $("#tab-" + CATEGORIES[next].id).focus();
+    });
+  }
+
+  /* =====================================================================
+     СВОИ ВЫПАДАЮЩИЕ СПИСКИ (combobox + listbox)
+     Фокус остаётся на кнопке, активный пункт передаётся через aria-activedescendant
+     ===================================================================== */
+  let openPopup = null;   // открытая сейчас панель (список или календарь)
+
+  const backdrop = el("div", "backdrop");
+  document.body.append(backdrop);
+  const isSheet = () => window.matchMedia("(max-width: 599px)").matches;
+
+  // Ставим панель под полем или над ним — где больше места
+  function placePopup(control, pop) {
+    pop.classList.remove("is-up");
+    if (isSheet()) return;
+    const box = control.getBoundingClientRect();
+    const field = control.parentElement.getBoundingClientRect();
+    const below = window.innerHeight - box.bottom - 16;
+    const above = box.top - $(".header").offsetHeight - 16;
+    const wanted = pop.classList.contains("pop--cal") ? pop.scrollHeight : 340;
+    const up = below < wanted && above > below;
+    pop.classList.toggle("is-up", up);
+    pop.style.setProperty("--pop-top", box.bottom - field.top + 6 + "px");
+    pop.style.setProperty("--pop-bottom", field.bottom - box.top + 6 + "px");
+    pop.style.setProperty("--pop-max", Math.max(220, Math.min(380, up ? above : below)) + "px");
+  }
+
+  function showPopup(owner) {
+    if (openPopup && openPopup !== owner) openPopup.close();
+    openPopup = owner;
+    placePopup(owner.control, owner.pop);
+    owner.pop.classList.add("is-open");
+    owner.control.setAttribute("aria-expanded", "true");
+    backdrop.classList.add("is-open");
+    if (isSheet()) document.body.classList.add("no-scroll");
+  }
+
+  function hidePopup(owner) {
+    owner.pop.classList.remove("is-open");
+    owner.control.setAttribute("aria-expanded", "false");
+    if (openPopup !== owner) return;
+    openPopup = null;
+    backdrop.classList.remove("is-open");
+    document.body.classList.remove("no-scroll");
+  }
+
+  document.addEventListener("pointerdown", (e) => {
+    if (openPopup && !openPopup.control.parentElement.contains(e.target) && e.target !== backdrop) openPopup.close();
+  });
+  // Escape закрывает панель, даже если фокус оказался вне неё
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented || !openPopup) return;
+    const { control } = openPopup;
+    openPopup.close();
+    control.focus({ preventScroll: true });
+  });
+  backdrop.addEventListener("click", () => { if (openPopup) openPopup.close(); });
+  window.addEventListener("resize", () => { if (openPopup && !isSheet()) placePopup(openPopup.control, openPopup.pop); });
+
+  // groups(): [{ label, options: [{ value, text }] }]
+  function createDropdown({ name, groups, placeholderKey, columns = 1, onChange }) {
+    const control = $("#f-" + name);
+    const pop = $("#pop-" + name);
+    const list = $("#list-" + name);
+    const output = $("#v-" + name);
+    let value = "";
+    let active = -1;
+    let options = [];
+    const api = { control, pop };
+
+    const isOpen = () => control.getAttribute("aria-expanded") === "true";
+
+    function showValue() {
+      const found = options.find((o) => o.dataset.value === value);
+      output.textContent = found ? found.textContent : t(placeholderKey);
+      output.classList.toggle("is-empty", !found);
+      options.forEach((o) => o.setAttribute("aria-selected", String(o === found)));
+    }
+
+    function setActive(index) {
+      if (!options.length) return;
+      active = Math.max(0, Math.min(options.length - 1, index));
+      options.forEach((o, i) => o.classList.toggle("is-active", i === active));
+      const node = options[active];
+      control.setAttribute("aria-activedescendant", node.id);
+      // Прокручиваем только сам список, а не страницу
+      const box = list.getBoundingClientRect();
+      const item = node.getBoundingClientRect();
+      if (item.top < box.top) list.scrollTop -= box.top - item.top + (active === 0 ? 80 : 6);
+      else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom + 6;
+    }
+
+    function choose(next) {
+      value = next;
+      showValue();
+      api.close();
+      if (onChange) onChange(value);
+    }
+
+    api.render = () => {
+      list.replaceChildren();
+      options = [];
+      groups().forEach((group, g) => {
+        let parent = list;
+        if (group.label) {
+          parent = el("div", "group");
+          parent.setAttribute("role", "group");
+          const title = el("div", "group__title", group.label);
+          title.id = name + "-g" + g;
+          title.setAttribute("role", "presentation");   // заголовок категории не выбирается
+          parent.setAttribute("aria-labelledby", title.id);
+          parent.append(title);
+          list.append(parent);
+        }
+        group.options.forEach((data) => {
+          const option = el("div", "option", data.text);
+          const index = options.length;
+          option.id = name + "-o-" + data.value.replace(":", "");
+          option.dataset.value = data.value;
+          option.setAttribute("role", "option");
+          option.addEventListener("click", () => { choose(data.value); control.focus({ preventScroll: true }); });
+          option.addEventListener("pointermove", () => { if (active !== index) setActive(index); });
+          options.push(option);
+          parent.append(option);
+        });
+      });
+      if (!options.some((o) => o.dataset.value === value)) value = "";
+      showValue();
+      if (isOpen()) setActive(Math.max(0, options.findIndex((o) => o.dataset.value === value)));
+    };
+
+    api.open = () => {
+      api.render();
+      showPopup(api);
+      list.scrollTop = 0;
+      setActive(Math.max(0, options.findIndex((o) => o.dataset.value === value)));
+    };
+    api.close = () => {
+      hidePopup(api);
+      control.removeAttribute("aria-activedescendant");
+    };
+    api.get = () => value;
+    api.set = (next) => { value = next; api.render(); };
+
+    control.addEventListener("click", () => {
+      control.focus({ preventScroll: true });   // Safari не ставит фокус на кнопку сам
+      if (isOpen()) api.close(); else api.open();
+    });
+    control.addEventListener("keydown", (e) => {
+      if (!isOpen()) {
+        if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) { e.preventDefault(); api.open(); }
+        return;
+      }
+      const moves = { ArrowDown: active + columns, ArrowUp: active - columns, Home: 0, End: options.length - 1 };
+      if (columns > 1) { moves.ArrowRight = active + 1; moves.ArrowLeft = active - 1; }
+      if (e.key in moves) { e.preventDefault(); setActive(moves[e.key]); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(options[active].dataset.value); }
+      else if (e.key === "Escape") { e.preventDefault(); api.close(); }
+      else if (e.key === "Tab") choose(options[active].dataset.value);
+    });
+    // Чтобы клик по списку не уводил фокус с кнопки
+    pop.addEventListener("mousedown", (e) => e.preventDefault());
+    $("[data-close]", pop).addEventListener("click", () => { api.close(); control.focus({ preventScroll: true }); });
+    return api;
+  }
+
+  /* =====================================================================
+     ДАТЫ И ВРЕМЯ (всё считается по Бишкеку, даты — строки ГГГГ-ММ-ДД)
+     ===================================================================== */
+  const pad = (n) => String(n).padStart(2, "0");
+  const toISO = (date) => date.toISOString().slice(0, 10);
+  const fromISO = (iso) => new Date(iso + "T00:00:00Z");
+  const addDays = (iso, n) => toISO(new Date(fromISO(iso).getTime() + n * 86400000));
+  const todayISO = () => toISO(new Date(Date.now() + CONFIG.schedule.utcOffsetMin * 60000));
+  const lastISO = () => addDays(todayISO(), CONFIG.booking.horizonDays);
+
+  // Свободность не проверяется: это только часы работы клиники
+  function slotsFor(iso) {
+    const { open, close } = CONFIG.schedule;
+    const slots = [];
+    for (let m = open; m < close; m += CONFIG.booking.slotMinutes) {
+      if (iso === todayISO() && m <= bishkekNow().minutes) continue;
+      slots.push(pad(Math.floor(m / 60)) + ":" + pad(m % 60));
+    }
+    return slots;
+  }
+
+  const isDateAllowed = (iso) =>
+    /^\d{4}-\d{2}-\d{2}$/.test(iso) && iso >= todayISO() && iso <= lastISO() &&
+    CONFIG.schedule.workDays.includes(fromISO(iso).getUTCDay()) && slotsFor(iso).length > 0;
+
+  function formatDate(iso) {
+    const d = fromISO(iso);
+    return t("dateFormat", {
+      d: d.getUTCDate(), m: I18N[lang].monthsInDate[d.getUTCMonth()],
+      y: d.getUTCFullYear(), w: I18N[lang].weekdays[d.getUTCDay()]
+    });
+  }
+
+  /* ---------- Календарь ---------- */
+  function createCalendar({ onChange }) {
+    const control = $("#f-date");
+    const pop = $("#pop-date");
+    const grid = $("#calGrid");
+    let value = "";
+    let focused = "";    // день под клавиатурным курсором; из него берётся показанный месяц
+    const api = { control, pop };
+    const isOpen = () => control.getAttribute("aria-expanded") === "true";
+
+    function showValue() {
+      const output = $("#v-date");
+      output.textContent = value ? formatDate(value) : t("fDatePh");
+      output.classList.toggle("is-empty", !value);
+    }
+
+    function draw() {
+      const base = fromISO(focused);
+      const year = base.getUTCFullYear();
+      const month = base.getUTCMonth();
+      $("#calTitle").textContent = I18N[lang].months[month] + " " + year;
+      $("#calWeek").replaceChildren(...I18N[lang].days.map((d) => el("span", "", d)));
+      grid.replaceChildren();
+      const lead = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;  // неделя с понедельника
+      for (let i = 0; i < lead; i++) grid.append(el("span"));
+      const count = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      for (let d = 1; d <= count; d++) {
+        const iso = year + "-" + pad(month + 1) + "-" + pad(d);
+        const day = el("button", "day", String(d));
+        day.type = "button";
+        day.dataset.date = iso;
+        day.tabIndex = iso === focused ? 0 : -1;
+        day.setAttribute("aria-label", formatDate(iso));
+        day.setAttribute("aria-pressed", String(iso === value));
+        if (iso === todayISO()) { day.classList.add("is-today"); day.setAttribute("aria-current", "date"); }
+        if (!isDateAllowed(iso)) day.setAttribute("aria-disabled", "true");
+        grid.append(day);
+      }
+      $("#calPrev").disabled = focused.slice(0, 7) <= todayISO().slice(0, 7);
+      $("#calNext").disabled = focused.slice(0, 7) >= lastISO().slice(0, 7);
+    }
+
+    const clamp = (iso) => (iso < todayISO() ? todayISO() : iso > lastISO() ? lastISO() : iso);
+    const focusDay = () => { const node = $('[data-date="' + focused + '"]', grid); if (node) node.focus({ preventScroll: true }); };
+    function move(iso) { focused = clamp(iso); draw(); focusDay(); }
+    function shiftMonth(step) {
+      const d = fromISO(focused);
+      focused = clamp(toISO(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + step, 1))));
+      draw();
+      if (!pop.contains(document.activeElement) || document.activeElement.disabled) focusDay();
+    }
+
+    api.open = () => {
+      focused = value || todayISO();
+      for (let i = 0; i < 7 && !value && !isDateAllowed(focused); i++) focused = clamp(addDays(focused, 1));
+      draw();
+      showPopup(api);
+      focusDay();
+    };
+    api.close = () => hidePopup(api);
+    api.get = () => value;
+    api.render = () => {
+      if (value && !isDateAllowed(value)) value = "";
+      showValue();
+      if (isOpen()) draw();
+    };
+    const closeAndReturn = () => { api.close(); control.focus({ preventScroll: true }); };
+
+    control.addEventListener("click", () => (isOpen() ? api.close() : api.open()));
+    grid.addEventListener("click", (e) => {
+      const day = e.target.closest(".day");
+      if (!day || day.getAttribute("aria-disabled") === "true") return;
+      value = day.dataset.date;
+      showValue();
+      closeAndReturn();
+      onChange(value);
+    });
+    $("#calPrev").addEventListener("click", () => shiftMonth(-1));
+    $("#calNext").addEventListener("click", () => shiftMonth(1));
+    $("[data-close]", pop).addEventListener("click", closeAndReturn);
+    pop.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); closeAndReturn(); return; }
+      if (e.key === "Tab") {   // фокус не уходит из открытого календаря
+        const items = $$("button:not(:disabled)", pop).filter((b) => b.tabIndex >= 0 && b.offsetParent);
+        const index = items.indexOf(document.activeElement);
+        e.preventDefault();
+        items[(index + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+        return;
+      }
+      if (!e.target.classList.contains("day")) return;
+      const weekday = (fromISO(focused).getUTCDay() + 6) % 7;
+      const steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -weekday, End: 6 - weekday };
+      if (e.key in steps) { e.preventDefault(); move(addDays(focused, steps[e.key])); }
+      else if (e.key === "PageUp" || e.key === "PageDown") { e.preventDefault(); shiftMonth(e.key === "PageUp" ? -1 : 1); focusDay(); }
+    });
+    return api;
+  }
+
+  /* ---------- Поля записи ---------- */
+  const serviceSelect = createDropdown({
+    name: "service",
+    placeholderKey: "fServicePh",
+    groups: () => CATEGORIES.map((cat) => ({
+      label: cat.name[lang],
+      options: cat.items.map((item) => ({ value: item.id, text: item.name[lang] }))
+    })),
+    onChange: () => onPicked("service")
+  });
+  const calendar = createCalendar({
+    onChange: () => { timeSelect.render(); onPicked("date"); }
+  });
+  const timeSelect = createDropdown({
+    name: "time",
+    placeholderKey: "fTimePh",
+    columns: 3,
+    groups: () => [{ options: slotsFor(calendar.get()).map((slot) => ({ value: slot, text: slot })) }],
+    onChange: () => onPicked("time")
+  });
+
+  function onPicked(field) {
+    if (fieldErrors[field]) clearError(field);
+    resetDirectLink();
+  }
+
+  // «Выбрать услугу» в прайсе → подставляем в форму и плавно прокручиваем
+  let pickedTimer = 0;
+  function chooseService(id) {
+    serviceSelect.set(id);
+    onPicked("service");
+    const control = serviceSelect.control;
+    control.classList.add("is-picked");
+    clearTimeout(pickedTimer);
+    pickedTimer = setTimeout(() => control.classList.remove("is-picked"), 2500);
+    $("#booking").scrollIntoView({ block: "start" }); // плавность задана в CSS (scroll-behavior)
+    control.focus({ preventScroll: true });
+  }
+
+  /* =====================================================================
+     ГРАФИК РАБОТЫ (по времени Бишкека, UTC+6)
+     ===================================================================== */
+  function bishkekNow() {
+    const d = new Date(Date.now() + CONFIG.schedule.utcOffsetMin * 60000);
+    return { day: d.getUTCDay(), minutes: d.getUTCHours() * 60 + d.getUTCMinutes() };
+  }
+
+  function renderSchedule() {
+    const { day, minutes } = bishkekNow();
+    const { open, close, workDays } = CONFIG.schedule;
+    const list = $("#weekDays");
+    list.replaceChildren();
+
+    [1, 2, 3, 4, 5, 6, 0].forEach((weekDay, i) => {
+      const works = workDays.includes(weekDay);
+      const li = el("li");
+      if (!works) li.classList.add("is-off");
+      if (weekDay === day) { li.classList.add("is-today"); li.setAttribute("aria-current", "date"); }
+      li.append(el("b", "", I18N[lang].days[i]), el("span", "", works ? t("hoursShort") : t("dayOff")));
+      list.append(li);
+    });
+
+    const worksToday = workDays.includes(day);
+    const isOpen = worksToday && minutes >= open && minutes < close;
+    let key = "openNow";
+    if (!isOpen) {
+      if (worksToday && minutes < open) key = "opensToday";
+      else key = workDays.includes((day + 1) % 7) ? "opensTomorrow" : "opensMonday";
+    }
+    const status = $("#openStatus");
+    status.textContent = t(key);
+    status.classList.toggle("is-closed", !isOpen);
+  }
+
+  /* =====================================================================
+     ФОРМА ЗАПИСИ
+     ===================================================================== */
+  const RATE_KEY = "eldent_last_submit";
+  let lastSubmitMemory = 0;       // запасной вариант, если sessionStorage недоступен
+  let countdownTimer = 0;
+  const fieldErrors = {};         // поле → ключ текста ошибки (для перевода на лету)
+  let statusState = null;         // { key, vars, type }
+
+  const FIELD_MAP = {
+    name: { input: "#fName", error: "#e-name", key: "errName" },
+    phone: { input: "#fPhone", error: "#e-phone", key: "errPhone" },
+    service: { input: "#f-service", error: "#e-service", key: "errService" },
+    date: { input: "#f-date", error: "#e-date", key: "errDate" },
+    time: { input: "#f-time", error: "#e-time", key: "errTime" },
+    consent: { input: "#fConsent", error: "#e-consent", key: "errConsent" }
+  };
+
+  function setError(field) {
+    fieldErrors[field] = FIELD_MAP[field].key;
+    $(FIELD_MAP[field].error).textContent = t(FIELD_MAP[field].key);
+    $(FIELD_MAP[field].input).setAttribute("aria-invalid", "true");
+  }
+
+  function clearError(field) {
+    delete fieldErrors[field];
+    $(FIELD_MAP[field].error).textContent = "";
+    $(FIELD_MAP[field].input).removeAttribute("aria-invalid");
+    if (!Object.keys(fieldErrors).length && statusState && statusState.key === "errForm") setStatus(null);
+  }
+
+  function setStatus(key, type, vars) {
+    statusState = key ? { key, type, vars } : null;
+    const node = $("#formStatus");
+    node.textContent = key ? t(key, vars) : "";
+    node.className = "form__status" + (type ? " is-" + type : "");
+  }
+
+  function secondsLeft() {
+    const last = Number(storageGet("sessionStorage", RATE_KEY)) || lastSubmitMemory;
+    const passed = Date.now() - last;
+    if (!last || passed < 0 || passed >= CONFIG.rateLimitMs) return 0;
+    return Math.ceil((CONFIG.rateLimitMs - passed) / 1000);
+  }
+
+  function startCountdown() {
+    clearInterval(countdownTimer);
+    const button = $("#submitBtn");
+    const tick = () => {
+      const left = secondsLeft();
+      if (left > 0) {
+        button.disabled = true;
+        setStatus("wait", "ok", { n: left });
+      } else {
+        clearInterval(countdownTimer);
+        button.disabled = false;
+        setStatus(null);
+      }
+    };
+    tick();
+    countdownTimer = setInterval(tick, 1000);
+  }
+
+  const waLink = (text) =>
+    "https://wa.me/" + CONFIG.clinicWhatsapp + (text ? "?text=" + encodeURIComponent(text) : "");
+
+  function resetDirectLink() { $("#waDirect").href = waLink(); }
+
+  function readForm() {
+    const date = isDateAllowed(calendar.get()) ? calendar.get() : "";
+    return {
+      name: sanitize($("#fName").value, 60),
+      phone: normalizePhone($("#fPhone").value),
+      service: findService(serviceSelect.get()),   // принимаем только услуги из прайса
+      date,
+      time: slotsFor(date || calendar.get()).includes(timeSelect.get()) ? timeSelect.get() : "",
+      comment: sanitize($("#fComment").value, CONFIG.commentMax),
+      consent: $("#fConsent").checked
+    };
+  }
+
+  function validate(data) {
+    const invalid = [];
+    const words = data.name.split(" ").filter((w) => /\p{L}/u.test(w));
+    if (words.length < 2) invalid.push("name");
+    if (!PHONE_RE.test(data.phone)) invalid.push("phone");
+    if (!data.service) invalid.push("service");
+    if (!data.date) invalid.push("date");
+    if (!data.time) invalid.push("time");
+    if (!data.consent) invalid.push("consent");
+    Object.keys(FIELD_MAP).forEach((f) => (invalid.includes(f) ? setError(f) : clearError(f)));
+    return invalid;
+  }
+
+  function buildMessage(data) {
+    const lines = [
+      t("waHello", { clinic: CONFIG.clinicName }),
+      "",
+      t("waInfo"),
+      "",
+      t("waName") + ": " + data.name,
+      t("waPhone") + ": " + formatPhone(data.phone.slice(4)),
+      t("waService") + ": " + data.service.name[lang],
+      t("waDate") + ": " + formatDate(data.date),
+      t("waTime") + ": " + data.time
+    ];
+    if (data.comment) lines.push("", t("waComment"), data.comment);
+    // Отметка о согласии остаётся в переписке (сайт без сервера нигде больше его не фиксирует)
+    lines.push("", t("waConsent", { date: CONFIG.policy.updated }));
+    lines.push("", t("waBye"));
+    return lines.join("\n");
+  }
+
+  function openInNewTab(url) {
+    const link = el("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    document.body.append(link);
+    link.click();
+    link.remove();
+  }
+
+  function onSubmit(event) {
+    event.preventDefault();
+
+    // 1. Honeypot и 2. слишком быстрая отправка — молча блокируем
+    if ($("#website_url").value !== "") return;
+    if (Date.now() - LOADED_AT < CONFIG.minFillMs) return;
+
+    // 3. Не чаще одного раза в 30 секунд
+    if (secondsLeft() > 0) { startCountdown(); return; }
+
+    // 4. Проверка полей
+    const data = readForm();
+    const invalid = validate(data);
+    if (invalid.length) {
+      setStatus("errForm", "error");
+      $(FIELD_MAP[invalid[0]].input).focus();
+      return;
+    }
+
+    const url = waLink(buildMessage(data));
+    $("#waDirect").href = url;
+    openInNewTab(url);
+
+    lastSubmitMemory = Date.now();
+    storageSet("sessionStorage", RATE_KEY, String(lastSubmitMemory));
+    $("#submitBtn").disabled = true;
+    setStatus("sent", "ok");
+    // Сначала даём прочитать подсказку, потом показываем таймер
+    clearInterval(countdownTimer);
+    countdownTimer = setTimeout(startCountdown, 5000);
+  }
+
+  function updateCounter() {
+    $("#commentCount").textContent = $("#fComment").value.length + " / " + CONFIG.commentMax;
+  }
+
+  function initForm() {
+    const form = $("#bookingForm");
+    initPhoneMask($("#fPhone"));
+    form.addEventListener("submit", onSubmit);
+    const onEdit = (event) => {
+      const field = { patient_name: "name", phone: "phone", consent: "consent" }[event.target.name];
+      if (field && fieldErrors[field]) clearError(field);
+      resetDirectLink();
+      updateCounter();
+    };
+    form.addEventListener("input", onEdit);
+    form.addEventListener("change", onEdit);
+    if (secondsLeft() > 0) startCountdown();
+  }
+
+  /* =====================================================================
+     МОБИЛЬНОЕ МЕНЮ
+     ===================================================================== */
+  function initMenu() {
+    const drawer = $("#drawer");
+    const overlay = $("#overlay");
+    const opener = $("#menuOpen");
+    const background = [$(".header"), $("#main"), $(".footer")];
+
+    function setMenu(open, restoreFocus = true) {
+      drawer.classList.toggle("is-open", open);
+      overlay.classList.toggle("is-open", open);
+      document.body.classList.toggle("no-scroll", open);
+      opener.setAttribute("aria-expanded", String(open));
+      background.forEach((node) => { node.inert = open; }); // фокус не уходит за меню
+      if (open) setTimeout(() => $("#menuClose").focus(), 50);
+      else if (restoreFocus) opener.focus();
+    }
+
+    opener.addEventListener("click", () => setMenu(true));
+    $("#menuClose").addEventListener("click", () => setMenu(false));
+    overlay.addEventListener("click", () => setMenu(false));
+    $$("a[href^='#']", drawer).forEach((a) => a.addEventListener("click", () => setMenu(false, false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) setMenu(false);
+    });
+    // При расширении окна до десктопа закрываем меню
+    window.matchMedia("(min-width: 1200px)").addEventListener("change", (e) => {
+      if (e.matches && drawer.classList.contains("is-open")) setMenu(false, false);
+    });
+  }
+
+  /* =====================================================================
+     ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ
+     ===================================================================== */
+  function renderPolicy() {
+    const op = CONFIG.operator;
+    const vars = {
+      operator: op.name[lang], inn: op.inn, email: op.email,
+      address: CONFIG.address[lang], phone: CONFIG.clinicPhoneDisplay, brand: CONFIG.brandName,
+      months: CONFIG.policy.retentionMonths, date: CONFIG.policy.updated
+    };
+    // Пока почта не указана, строки с ней пропускаются
+    const usable = (text) => op.email !== "" || !text.includes("{email}");
+    const body = $("#policyBody");
+    body.replaceChildren(el("p", "muted", t("policyUpdated", vars)));
+    if (CONFIG.policy.isDemo) body.append(el("p", "notice", t("policyDemo", vars)));
+    I18N[lang].policySections.forEach(([title, ...blocks]) => {
+      body.append(el("h3", "", title));
+      blocks.forEach((block) => {
+        if (Array.isArray(block)) {
+          const list = el("ul");
+          block.filter(usable).forEach((text) => list.append(el("li", "", fill(text, vars))));
+          body.append(list);
+        } else if (usable(block)) {
+          body.append(el("p", "", fill(block, vars)));
+        }
+      });
+    });
+  }
+
+  // <dialog> + showModal: фокус остаётся внутри окна, Esc закрывает его сам
+  function initPolicy() {
+    const dialog = $("#policy");
+    let opener = null;
+    let pressedOnBackdrop = false;
+
+    $$("[data-policy]").forEach((link) => link.addEventListener("click", (e) => {
+      e.preventDefault();
+      opener = link;
+      dialog.showModal();
+      document.body.classList.add("no-scroll");
+      $("#policyBody").scrollTop = 0;
+    }));
+    $$("[data-policy-close]", dialog).forEach((b) => b.addEventListener("click", () => dialog.close()));
+    // Клик по фону: и нажатие, и отпускание должны быть вне окна (не закрываем при выделении текста)
+    dialog.addEventListener("pointerdown", (e) => { pressedOnBackdrop = e.target === dialog; });
+    dialog.addEventListener("click", (e) => { if (pressedOnBackdrop && e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", () => {
+      document.body.classList.remove("no-scroll");
+      if (opener) opener.focus({ preventScroll: true });
+    });
+  }
+
+  /* =====================================================================
+     ЯЗЫК
+     ===================================================================== */
+  function applyLanguage(next) {
+    lang = next === "ky" ? "ky" : "ru";
+    storageSet("localStorage", "eldent_lang", lang);
+
+    document.documentElement.lang = lang;
+    document.title = t("title");
+    $('meta[name="description"]').content = t("metaDesc");
+
+    $$("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n); });
+    $$("[data-i18n-attr]").forEach((node) => {
+      const [attr, key] = node.dataset.i18nAttr.split(":");
+      node.setAttribute(attr, t(key));
+    });
+    $$("[data-address]").forEach((node) => { node.textContent = CONFIG.address[lang]; });
+    $("#devText").textContent = t("devText", { brand: CONFIG.brandName });
+    $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+
+    $("#demoRecipient").textContent = t("demoRecipient", { brand: CONFIG.brandName });
+    $('[data-i18n="requisites"]').textContent = t("requisites", { inn: CONFIG.operator.inn });
+    renderPolicy();
+
+    renderPrices();
+    renderSchedule();
+    serviceSelect.render();
+    calendar.render();
+    timeSelect.render();
+    resetDirectLink();
+    Object.keys(fieldErrors).forEach((f) => { $(FIELD_MAP[f].error).textContent = t(fieldErrors[f]); });
+    if (statusState) setStatus(statusState.key, statusState.type, statusState.vars);
+  }
+
+  /* =====================================================================
+     ССЫЛКИ ИЗ CONFIG
+     ===================================================================== */
+  function applyConfig() {
+    $$("[data-phone-text]").forEach((node) => { node.textContent = CONFIG.clinicPhoneDisplay; });
+    $$("[data-gis-open]").forEach((a) => { a.href = CONFIG.twoGisUrl; });
+    $$("[data-gis-route]").forEach((a) => { a.href = CONFIG.twoGisRouteUrl; });
+    $("#devWa").href = "https://wa.me/" + CONFIG.authorWhatsapp;
+    $("#devTg").href = "https://t.me/" + CONFIG.authorTelegram;
+  }
+
+  /* ========== Запуск ========== */
+  applyConfig();
+  initTabsKeyboard();
+  initMenu();
+  initPolicy();
+  $$("[data-lang]").forEach((b) => b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
+  applyLanguage(storageGet("localStorage", "eldent_lang"));
+  initForm();
+  // Раз в минуту обновляем статус клиники и убираем прошедшие дату и время
+  setInterval(() => { renderSchedule(); calendar.render(); timeSelect.render(); }, 60000);
+  </script>
+</body>
+</html>
